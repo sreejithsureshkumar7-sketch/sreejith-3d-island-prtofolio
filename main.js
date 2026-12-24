@@ -31,13 +31,22 @@ const stopProgress = i => i / (STOPS.length - 1);
 
 try {
   if (typeof THREE === "undefined") throw new Error("Three.js unavailable");
-  setLoadProgress(25);
-  init();
-  setLoadProgress(80);
-  animate();
-  setLoadProgress(100);
+  /* True WebGL context check: fallback only if the context itself fails */
+  const probe = document.createElement("canvas");
+  const gl = probe.getContext("webgl2") || probe.getContext("webgl") || probe.getContext("experimental-webgl");
+  if (!gl) { showFallback(); }
+  else {
+    setLoadProgress(25);
+    init();
+    setLoadProgress(80);
+    animate();
+    setLoadProgress(100);
+  }
 } catch (err) {
-  showFallback();
+  console.error("3D Island init error:", err);
+  const loader = document.getElementById("loader");
+  if (loader) loader.style.display = "none";
+  if (!renderer) showFallback();
 }
 
 function setLoadProgress(pct){
@@ -76,13 +85,6 @@ function init(){
   lookCurve = new THREE.CatmullRomCurve3(STOPS.map(s=>new THREE.Vector3(...s.look)), false, "catmullrom", 0.35);
   makeWorld();
   makeLabels();
-  if (animated.waterfall) animated.waterfall.offset.y = -(t*.55 % 1);
-  if (animated.sea) animated.sea.offset.x = Math.sin(t*.05)*.02;
-  if (animated.laptop) { animated.laptop.position.y = 3.4 + Math.sin(t*1.1)*.28;
-    animated.laptop.rotation.y = -.32 + Math.sin(t*.5)*.07; }
-  if (animated.ring) animated.ring.rotation.z = t*.4;
-  animated.clouds.forEach((c,i)=>{ c.position.x += Math.sin(t*.05+i)*.004; });
-  animated.lamps.forEach((l,i)=>{ l.material.emissiveIntensity = 1.35 + Math.sin(t*3+i*1.7)*.3; });
   updateTravelUI();
   setupMouseControls();
   setupClicks();
@@ -110,7 +112,12 @@ function init(){
 }
 
 /* ===== Rich low-poly world matching approved image (first-person path) ===== */
-const animated = { waterfall:null, sea:null, laptop:null, clouds:[], lamps:[] };
+const animated = { waterfall:null, sea:null, laptop:null, ring:null, clouds:[], lamps:[] };
+function markClickable(obj, type){
+  if (!obj) return;
+  obj.userData.type = type;
+  clickable.push(obj);
+}
 function canvasTex(w,h,draw){
   const c=document.createElement("canvas"); c.width=w; c.height=h;
   draw(c.getContext("2d"),w,h);
