@@ -3,8 +3,40 @@ let clickable = [];
 let isNight = false;
 const labels = [];
 
-init();
-animate();
+const ZONES = {
+  about:{title:"About House", cam:[0,8,17], caption:"This is my About House — who I am, my college and what I build."},
+  skills:{title:"Skills Forest", cam:[15,8,-10], caption:"The Skills Forest — the languages and tools I work with."},
+  projects:{title:"Project Lab", cam:[16,7,10], caption:"The Project Lab — my flagship apps, games and websites with live links."},
+  certificates:{title:"Certificate Museum", cam:[-16,7,10], caption:"The Certificate Museum — my real internship and workshop certificates."},
+  contact:{title:"Contact Booth", cam:[0,8,-19], caption:"The Contact Booth — email, GitHub and LinkedIn to reach me."}
+};
+const TOUR_ORDER = ["about","skills","projects","certificates","contact"];
+let tourIndex = -1;
+let flyAnim = null;
+
+try {
+  if (typeof THREE === "undefined") throw new Error("Three.js unavailable");
+  setLoadProgress(25);
+  init();
+  setLoadProgress(80);
+  animate();
+  setLoadProgress(100);
+} catch (err) {
+  showFallback();
+}
+
+function setLoadProgress(pct){
+  const bar = document.getElementById("loaderBar");
+  const label = document.getElementById("loaderPct");
+  if (bar) bar.style.width = pct + "%";
+  if (label) label.textContent = pct + "%";
+}
+function showFallback(){
+  const loader = document.getElementById("loader");
+  if (loader) loader.style.display = "none";
+  const fb = document.getElementById("fallback");
+  if (fb) fb.hidden = false;
+}
 
 function init(){
   const canvas = document.getElementById("bg");
@@ -33,9 +65,17 @@ function init(){
   document.getElementById("closeBtn").onclick = closePanel;
   document.getElementById("modalClose").onclick = () => document.getElementById("imageModal").style.display = "none";
   document.getElementById("nightBtn").onclick = toggleNight;
-  document.getElementById("projectsBtn").onclick = () => openSection("projects");
+  document.getElementById("projectsBtn").onclick = () => goToZone("projects", true);
+  document.getElementById("tourBtn").onclick = startTour;
+  document.getElementById("exploreBtn").onclick = () => goToZone("about", true);
+  document.getElementById("resetBtn").onclick = resetView;
+  document.getElementById("tourNext").onclick = nextTourStep;
+  document.getElementById("tourSkip").onclick = endTour;
+  document.querySelectorAll("[data-zone]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ endTour(); goToZone(btn.dataset.zone, true); });
+  });
 
-  setTimeout(()=>{document.getElementById("loader").style.display="none";}, 700);
+  setTimeout(()=>{document.getElementById("loader").style.display="none";}, 900);
   window.addEventListener("resize", onResize);
 }
 
@@ -137,6 +177,7 @@ function makeWorld(){
   boat.position.set(0,0,18);
   scene.add(boat);
 
+  addClouds();
   addFloatingStars();
 }
 
@@ -173,11 +214,11 @@ function markClickable(obj,type){
 }
 
 function makeLabels(){
-  addLabel("About Me", 0, 5.6, 0);
-  addLabel("Projects", 8, 3.2, 1.8);
-  addLabel("Certificates", -8, 4.1, 1.5);
-  addLabel("Contact", 0, 4.9, -9);
-  addLabel("Skills", 9.5, 3.2, -6.5);
+  addLabel("About House", 0, 5.6, 0);
+  addLabel("Project Lab", 8, 3.2, 1.8);
+  addLabel("Certificate Museum", -8, 4.1, 1.5);
+  addLabel("Contact Booth", 0, 4.9, -9);
+  addLabel("Skills Forest", 9.5, 3.2, -6.5);
 }
 
 function addLabel(text,x,y,z){
@@ -198,6 +239,21 @@ function addLabel(text,x,y,z){
   sprite.scale.set(5.2,1.3,1);
   scene.add(sprite);
   labels.push(sprite);
+}
+
+function addClouds(){
+  const spots = [[-14,12,-8],[10,14,-14],[16,11,6],[-18,13,8],[0,15,-20]];
+  spots.forEach(([x,y,z])=>{
+    const cloud = new THREE.Group();
+    [[0,0,0,1.6],[1.5,-.2,0,1.1],[-1.5,-.2,0,1.15]].forEach(([cx,cy,cz,r])=>{
+      const puff = mesh(new THREE.SphereGeometry(r,18,14), 0xffffff);
+      puff.position.set(cx,cy,cz);
+      puff.scale.y = .55;
+      cloud.add(puff);
+    });
+    cloud.position.set(x,y,z);
+    scene.add(cloud);
+  });
 }
 
 function addFloatingStars(){
@@ -265,10 +321,13 @@ function openSection(type){
     <ul class="badges">${portfolioData.skills.map(s=>`<li class="badge">${s}</li>`).join("")}</ul>
   `);
 
-  if(type==="projects") return showPanel("Project Lab", portfolioData.projects.map(p=>`
-    <div class="card"><h3>${p.name}</h3>
-    ${p.github?`<a href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`:""}
-    ${p.live?`<a href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo</a>`:""}
+  if(type==="projects") return showPanel("Featured Projects", portfolioData.projects.map(p=>`
+    <div class="card project-card"><h3>${p.name}</h3>
+    ${p.desc?`<p>${p.desc}</p>`:""}
+    ${p.tag?`<p class="project-tag">${p.tag}</p>`:""}
+    ${p.note?`<p class="project-note">${p.note}</p>`:""}
+    ${p.live?`<a class="live-link" href="${p.live}" target="_blank" rel="noopener noreferrer">Live Link &#8599;</a>`:""}
+    ${p.github?`<a href="${p.github}" target="_blank" rel="noopener noreferrer">Open Page</a>`:""}
     </div>`).join(""));
 
   if(type==="certificates") return showPanel("Certificate Museum", `
@@ -283,6 +342,7 @@ function openSection(type){
     <div class="card"><h3>Email</h3><a href="mailto:${portfolioData.contact.email}">${portfolioData.contact.email}</a></div>
     <div class="card"><h3>GitHub</h3><a target="_blank" rel="noopener noreferrer" href="${portfolioData.contact.github}">${portfolioData.contact.github}</a></div>
     <div class="card"><h3>LinkedIn</h3><a target="_blank" rel="noopener noreferrer" href="${portfolioData.contact.linkedin}">LinkedIn Profile</a></div>
+    <div class="card"><h3>Main Portfolio</h3><a target="_blank" rel="noopener noreferrer" href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/">Open main portfolio</a></div>
   `);
 }
 
@@ -298,17 +358,69 @@ function openImage(src){
 }
 window.openImage = openImage;
 
+function goToZone(type, open){
+  const zone = ZONES[type];
+  if (!zone) return;
+  document.querySelectorAll("[data-mm]").forEach(d=>d.classList.toggle("active", d.dataset.mm===type));
+  flyTo(zone.cam);
+  if (open) openSection(type);
+}
+function flyTo(target){
+  flyAnim = {
+    from: camera.position.clone(),
+    to: new THREE.Vector3(target[0], target[1], target[2]),
+    start: performance.now(),
+    dur: 1100
+  };
+}
+function resetView(){
+  endTour();
+  closePanel();
+  document.querySelectorAll("[data-mm]").forEach(d=>d.classList.remove("active"));
+  flyTo([0,11,24]);
+}
+function startTour(){
+  tourIndex = 0;
+  showTourStep();
+}
+function showTourStep(){
+  const type = TOUR_ORDER[tourIndex];
+  const zone = ZONES[type];
+  document.getElementById("tourCard").hidden = false;
+  document.getElementById("tourStep").textContent = "Guided Tour · " + (tourIndex+1) + " / " + TOUR_ORDER.length;
+  document.getElementById("tourTitle").textContent = zone.title;
+  document.getElementById("tourText").textContent = zone.caption;
+  document.getElementById("tourNext").innerHTML = tourIndex === TOUR_ORDER.length-1 ? "Finish" : "Next &rarr;";
+  goToZone(type, false);
+}
+function nextTourStep(){
+  if (tourIndex >= TOUR_ORDER.length-1) { const last = TOUR_ORDER[tourIndex]; endTour(); openSection(last); return; }
+  tourIndex++;
+  showTourStep();
+}
+function endTour(){
+  tourIndex = -1;
+  const card = document.getElementById("tourCard");
+  if (card) card.hidden = true;
+}
+
 function toggleNight(){
   isNight = !isNight;
   scene.background = new THREE.Color(isNight ? 0x081026 : 0x87ceeb);
   scene.fog.color = new THREE.Color(isNight ? 0x081026 : 0x87ceeb);
-  document.getElementById("nightLabel").innerText = isNight ? "Day" : "Night";
+  document.getElementById("nightLabel").innerText = "Day / Night";
   document.getElementById("nightBtn").setAttribute("aria-pressed", String(isNight));
 }
 
 function animate(){
   requestAnimationFrame(animate);
   const t = performance.now()*.001;
+  if (flyAnim) {
+    const k = Math.min(1, (performance.now()-flyAnim.start)/flyAnim.dur);
+    const ease = 1 - Math.pow(1-k, 3);
+    camera.position.lerpVectors(flyAnim.from, flyAnim.to, ease);
+    if (k >= 1) flyAnim = null;
+  }
   camera.lookAt(0,0,0);
   labels.forEach((l,i)=>{ l.position.y += Math.sin(t+i)*.002; });
   renderer.render(scene,camera);

@@ -4,14 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sreejith S | 3D Island Portfolio</title>
+  <meta name="description" content="Sreejith S — 3D island portfolio. Explore the About House, Skills Forest, Project Lab, Certificate Museum and Contact Booth." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="loader">
+  <div id="loader" role="status" aria-live="polite">
     <div class="loader-card">
       <div class="loader-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-1.2-9-3 2-1.8 5-3 9-3s7 1.2 9 3c-2 1.8-5 3-9 3Z"/><path d="M12 15V8"/><path d="M12 8c-2-2.5-5-3-7-2 1 2 3.5 3 7 2Z"/><path d="M12 8c2-2.5 5-3 7-2-1 2-3.5 3-7 2Z"/></svg></div>
       <h1>Loading Sreejith Island...</h1>
       <p>Building 3D portfolio world</p>
+      <div class="loader-track" aria-hidden="true"><div id="loaderBar"></div></div>
+      <p id="loaderPct">0%</p>
+    </div>
+  </div>
+
+  <div id="fallback" hidden>
+    <div class="loader-card">
+      <h1>3D island could not start</h1>
+      <p>Your device or browser could not run WebGL for this island. You can still see all my work on my main portfolio.</p>
+      <p><a class="fallback-link" href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/">Open main portfolio</a></p>
     </div>
   </div>
 
@@ -20,26 +31,73 @@
       <strong>Sreejith S</strong>
       <span>3D Island Portfolio</span>
     </div>
+    <nav class="zone-nav" aria-label="Island zones">
+      <button type="button" data-zone="about">About</button>
+      <button type="button" data-zone="skills">Skills</button>
+      <button type="button" data-zone="projects">Projects</button>
+      <button type="button" data-zone="certificates">Certificates</button>
+      <button type="button" data-zone="contact">Contact</button>
+    </nav>
     <div class="top-actions">
-      <button type="button" id="projectsBtn">View Projects</button>
-      <button type="button" id="nightBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span id="nightLabel">Night</span></button>
+      <button type="button" id="projectsBtn">Featured Projects</button>
+      <button type="button" id="nightBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span id="nightLabel">Day / Night</span></button>
+    </div>
+  </div>
+
+  <header id="hero">
+    <h1>Hi, I&rsquo;m Sreejith</h1>
+    <p class="hero-role">I build web, app &amp; <span>3D experiences.</span></p>
+    <p class="hero-sub">Web &amp; App Developer, founder of CodeQor. Explore my island — every building is a part of my work.</p>
+    <div class="hero-actions">
+      <button type="button" id="tourBtn">&#9654; Guided Tour</button>
+      <button type="button" id="exploreBtn">Explore Island &rarr;</button>
+    </div>
+  </header>
+
+  <div id="minimap" aria-label="Island minimap">
+    <div class="minimap-head"><span>MINIMAP</span><span aria-hidden="true">N &uarr;</span></div>
+    <div class="minimap-island" aria-hidden="true">
+      <span class="mm-sea"></span><span class="mm-land"></span>
+      <span class="mm-dot" data-mm="about" style="left:46%;top:42%"></span>
+      <span class="mm-dot" data-mm="skills" style="left:72%;top:26%"></span>
+      <span class="mm-dot" data-mm="projects" style="left:70%;top:52%"></span>
+      <span class="mm-dot" data-mm="certificates" style="left:22%;top:52%"></span>
+      <span class="mm-dot" data-mm="contact" style="left:46%;top:76%"></span>
+    </div>
+    <ul class="minimap-legend">
+      <li><button type="button" data-zone="about"><i class="dot dot-about"></i>About House</button></li>
+      <li><button type="button" data-zone="skills"><i class="dot dot-skills"></i>Skills Forest</button></li>
+      <li><button type="button" data-zone="projects"><i class="dot dot-projects"></i>Project Lab</button></li>
+      <li><button type="button" data-zone="certificates"><i class="dot dot-cert"></i>Certificate Museum</button></li>
+      <li><button type="button" data-zone="contact"><i class="dot dot-contact"></i>Contact Booth</button></li>
+    </ul>
+  </div>
+
+  <div id="tourCard" hidden role="dialog" aria-live="polite" aria-label="Guided tour">
+    <p id="tourStep"></p>
+    <h2 id="tourTitle"></h2>
+    <p id="tourText"></p>
+    <div class="tour-actions">
+      <button type="button" id="tourSkip">Skip tour</button>
+      <button type="button" id="tourNext">Next &rarr;</button>
     </div>
   </div>
 
   <div id="hint">
-    Drag to rotate &middot; Scroll to zoom &middot; Click objects
+    <span>Drag to move</span><span>Scroll / pinch to zoom</span>
+    <button type="button" id="resetBtn">Reset View</button>
   </div>
 
   <canvas id="bg"></canvas>
 
-  <section id="panel">
-    <button type="button" id="closeBtn" aria-label="Close panel">×</button>
+  <section id="panel" aria-label="Island section panel">
+    <button type="button" id="closeBtn" aria-label="Close panel">&times;</button>
     <h2 id="panelTitle">Welcome</h2>
     <div id="panelContent"></div>
   </section>
 
   <div id="imageModal">
-    <button type="button" id="modalClose" aria-label="Close image preview">×</button>
+    <button type="button" id="modalClose" aria-label="Close image preview">&times;</button>
     <img id="modalImage" alt="Certificate preview">
   </div>
 

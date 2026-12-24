@@ -14,6 +14,16 @@ skills: [
   "Python", "Java", "C++", "C Programming"
 ],
   projects: [
+    {name:"Madha Attendance", desc:"College attendance app for Madha Arts and Science College — staff, student and leave workflows.", tag:"Android App", note:"College app — no public live link", github:"", live:""},
+    {name:"CodeQor EventLive", desc:"Live college event media app and website — QR pairing, original-quality photo and video upload, live gallery.", tag:"App + Web", github:"", live:"https://codeqor-eventlive.onrender.com"},
+    {name:"Population City", desc:"Godot city-builder game — roads, homes, power, water, services, mayor budget and missions.", tag:"Godot Game", note:"Private project — APK build, no public live link", github:"", live:""},
+    {name:"Zombie City Survival", desc:"Godot survival game — waves, rescue missions, vehicle driving and a boss fight in a city map.", tag:"Godot Game", note:"Game build — no public live link", github:"", live:""},
+    {name:"Turbo World Adventure", desc:"Godot mission car game across forest, city, factory, castle and space-station zones.", tag:"Godot Game", note:"Game build — no public live link", github:"", live:""},
+    {name:"Padippu Nanban", desc:"Study app by CodeQor — exam notes, study plan, coding practice and English speaking practice.", tag:"Web App", github:"https://sreejithsureshkumar7-sketch.github.io/padippu-nanban/", live:"https://padippu-nanban-codeqor.onrender.com"},
+    {name:"EnglishVerse", desc:"Digital library and literary exhibition for the Department of English, Madha Arts and Science College.", tag:"Website", github:"", live:"https://sreejithsureshkumar7-sketch.github.io/EnglishVerse-World-of-English-Language-Literature/"},
+    {name:"TAMIL — The Living Heritage", desc:"Tamil heritage website with literary eras, authors and department sections.", tag:"Website", github:"", live:"https://sreejithsureshkumar7-sketch.github.io/TAMIL-The-Living-Heritage-/"},
+    {name:"Arivu AI", desc:"AI chat assistant web app with a warm, simple Tanglish-friendly interface.", tag:"AI Web App", github:"", live:"https://sreejithsureshkumar7-sketch.github.io/arivu-ai/"},
+    {name:"Sreejith S — Main Portfolio", desc:"My main portfolio with selected work, skills, internships and certifications.", tag:"Portfolio", github:"", live:"https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/"},
     {name:"QR Code Generator", github:"https://sreejithsureshkumar7-sketch.github.io/QR-code-generator/", live:"https://qr-code-generator-mu-ruddy.vercel.app"},
     {name:"Space Shooter Game", github:"https://sreejithsureshkumar7-sketch.github.io/Space-shooter-game/", live:"https://space-shooter-game-sepia-six.vercel.app"},
     {name:"Tic Tac Toe 2 Player Game", github:"https://sreejithsureshkumar7-sketch.github.io/Tic-Tac-Toe-2-player-game/", live:"https://tic-tac-toe-2-player-game.vercel.app"},
