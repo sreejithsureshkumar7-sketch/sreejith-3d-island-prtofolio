@@ -110,7 +110,7 @@ function go(n){idx=Math.max(-1,Math.min(4,n-1));const s=stops[n];target={pos:s.p
 document.getElementById('now').textContent="Now: "+s.name+(idx>=0?" · "+(idx+1)+" / 5":"");
 [...nav.children].forEach((b,i)=>b.className=i===idx?"on":"");
 const card=document.getElementById('card');
-if(idx>=0){document.getElementById('hero').style.display='none';card.style.display='block';document.getElementById('ct').textContent=(idx+1)+" · "+zones[idx].name;document.getElementById('cd').textContent=zones[idx].desc;const a=document.getElementById('cl');a.href=zones[idx].link;a.textContent=zones[idx].lt+" →";}
+if(idx>=0){document.getElementById('hero').style.display='none';card.style.display='block';document.getElementById('ct').textContent='Mission '+(idx+1)+' · '+zones[idx].name;document.getElementById('cd').textContent=zones[idx].desc;const a=document.getElementById('cl');a.href=zones[idx].link;a.textContent=zones[idx].lt+" →";}
 else card.style.display='none';drawMap();}
 document.getElementById('next').onclick=()=>go(Math.min(5,idx+2));
 document.getElementById('prev').onclick=()=>go(Math.max(0,idx));
