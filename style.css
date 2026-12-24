@@ -211,3 +211,57 @@ body.travelling #hero .hero-actions{pointer-events:none}
  #zoneCard{left:8px;bottom:150px;width:min(300px,calc(100vw - 160px))}
  #tourCard{bottom:150px}
 }
+
+/* ===== Image-match rebuild 2026-12-24e: HUD like approved design ===== */
+:root{--hud:rgba(38,32,28,.78);--hud-border:rgba(255,220,180,.28);--hud-cream:#fff6ec;--hud-accent:#ff8c3c}
+.brand{display:flex;align-items:center;gap:10px;background:var(--hud);border:1px solid var(--hud-border);border-radius:999px;padding:6px 16px 6px 6px;backdrop-filter:blur(8px)}
+.brand-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--hud-accent)}
+.brand-text strong{color:var(--hud-cream);font-size:15px}
+.brand-text span{color:#ffd9b0;font-size:11px}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;flex:none}
+.zone-nav{background:var(--hud);border:1px solid var(--hud-border);padding:5px;backdrop-filter:blur(8px)}
+.zone-nav button{color:var(--hud-cream);font-size:13px;padding:6px 11px;min-height:38px}
+.zone-nav button:hover{background:rgba(255,140,60,.25)}
+.zone-nav button.active{background:#fff6ec;color:#33302a}
+.zone-nav .nav-home{background:#fff6ec;color:#33302a;font-weight:800}
+#projectsBtn,#nightBtn{background:var(--hud);border:1px solid var(--hud-border);color:var(--hud-cream);border-radius:999px;backdrop-filter:blur(8px)}
+#projectsBtn:hover,#nightBtn:hover{background:rgba(255,140,60,.35);color:#fff}
+#hero{top:auto;bottom:118px;left:18px;max-width:290px;background:var(--hud);border:1px solid var(--hud-border);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px);text-shadow:none;pointer-events:auto}
+#hero h1{font-size:24px;color:var(--hud-cream)}
+.hero-sub{font-size:13px;color:#ffe9d6;margin-top:5px}
+.hero-actions{margin-top:10px}
+.hero-actions button{min-height:40px;font-size:13px;padding:8px 14px}
+#tourBtn{background:transparent;border:1.5px solid #fff6ec;color:#fff6ec}
+#exploreBtn{background:var(--hud-accent);border:1.5px solid var(--hud-accent);color:#fff}
+#hint{left:16px;right:auto;bottom:16px;transform:none;background:var(--hud);border:1px solid var(--hud-border);color:#ffe9d6;border-radius:999px;padding:9px 16px;font-size:12.5px;backdrop-filter:blur(8px)}
+#hint kbd{display:inline-grid;place-items:center;width:21px;height:21px;margin-right:3px;border-radius:5px;background:#fff6ec;color:#33302a;font:700 11px/1 inherit;border-bottom:2px solid #d8c9ae}
+#resetBtn{min-height:30px;font-size:12px}
+#travelBar{bottom:16px;background:var(--hud);border:1px solid var(--hud-border);padding:6px 8px}
+#travelBar>button{min-height:40px;padding:7px 15px;font-size:13.5px}
+#nextZone{background:var(--hud-accent)!important;border-color:var(--hud-accent)!important}
+#travelLabel{font-size:13px;color:var(--hud-cream)}
+#minimap{right:16px;bottom:16px;width:196px;background:var(--hud);border:1px solid var(--hud-border);border-radius:16px;padding:9px;backdrop-filter:blur(8px)}
+.minimap-island{height:150px;border-radius:12px;background:#2c5a8f}
+.mm-svg{position:absolute;inset:0;width:100%;height:100%}
+.mm-icon{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;display:grid;place-items:center;font-size:13px;background:rgba(255,250,240,.94);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2}
+.mm-icon.active{background:var(--hud-accent);transform:translate(-50%,-50%) scale(1.18)}
+.mm-north{position:absolute;right:8px;bottom:6px;color:#fff;font-size:11px;font-weight:800;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#mmPlayer{width:16px;height:16px;background:#2e9aff;border:3px solid #fff;box-shadow:0 0 0 5px rgba(46,154,255,.35);z-index:4}
+.minimap-legend button{color:var(--hud-cream);min-height:26px;font-size:12px}
+.minimap-legend button.active{background:var(--hud-accent);color:#fff}
+#zoneCard{bottom:118px;background:var(--hud);border-color:var(--hud-border)}
+#tourCard{background:var(--hud);border-color:var(--hud-border)}
+@media(max-width:1180px){.zone-nav button{font-size:12px;padding:6px 8px}}
+@media(max-width:900px){.zone-nav{display:none}}
+@media(max-width:760px){
+ #hero{bottom:150px;left:10px;max-width:240px;padding:11px 13px}
+ #hero h1{font-size:19px}.hero-sub{display:none}
+ #hint{display:none}
+ #minimap{right:8px;bottom:76px;width:128px;padding:7px}
+ .minimap-island{height:104px}
+ .minimap-legend{display:none}
+ #travelBar{bottom:12px}
+ #zoneCard{bottom:196px}
+ .brand-text span{display:none}
+ #projectsBtn{display:none}
+}
