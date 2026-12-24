@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sreejith S | 3D Island Portfolio</title>
   <meta name="description" content="Sreejith S — 3D island portfolio. Explore the About House, Skills Forest, Project Lab, Certificate Museum and Contact Booth." />
-  <link rel="stylesheet" href="style.css?v=20261224b" />
+  <link rel="stylesheet" href="style.css?v=20261224c" />
 </head>
 <body>
   <div id="loader" role="status" aria-live="polite">
@@ -47,10 +47,10 @@
   <header id="hero">
     <h1>Hi, I&rsquo;m Sreejith</h1>
     <p class="hero-role">I build web, app &amp; <span>3D experiences.</span></p>
-    <p class="hero-sub">Web &amp; App Developer, founder of CodeQor. Explore my island — every building is a part of my work.</p>
+    <p class="hero-sub">Web &amp; App Developer, founder of CodeQor. Travel inside my island — scroll to move, drag to look around.</p>
     <div class="hero-actions">
       <button type="button" id="tourBtn">&#9654; Guided Tour</button>
-      <button type="button" id="exploreBtn">Explore Island &rarr;</button>
+      <button type="button" id="exploreBtn">Travel Explore &rarr;</button>
     </div>
   </header>
 
@@ -63,6 +63,7 @@
       <span class="mm-dot" data-mm="projects" style="left:70%;top:52%"></span>
       <span class="mm-dot" data-mm="certificates" style="left:22%;top:52%"></span>
       <span class="mm-dot" data-mm="contact" style="left:46%;top:76%"></span>
+      <span id="mmPlayer" title="You are here"></span>
     </div>
     <ul class="minimap-legend">
       <li><button type="button" data-zone="about"><i class="dot dot-about"></i>About House</button></li>
@@ -83,8 +84,27 @@
     </div>
   </div>
 
+  <div id="zoneCard" hidden role="dialog" aria-live="polite" aria-label="Current zone">
+    <p id="zoneStep"></p>
+    <h2 id="zoneTitle"></h2>
+    <p id="zoneText"></p>
+    <div class="zone-actions">
+      <button type="button" id="zoneOpen">Open</button>
+      <button type="button" id="zoneClose">Keep travelling</button>
+    </div>
+  </div>
+
+  <div id="travelBar" aria-label="Travel controls">
+    <button type="button" id="prevZone" aria-label="Previous zone">&larr; Prev</button>
+    <div id="travelMid">
+      <span id="travelLabel">Island Entrance</span>
+      <div id="travelTrack" aria-hidden="true"><div id="travelFill"></div></div>
+    </div>
+    <button type="button" id="nextZone" aria-label="Next zone">Next &rarr;</button>
+  </div>
+
   <div id="hint">
-    <span>Drag to move</span><span>Scroll / pinch to zoom</span>
+    <span>Scroll to travel</span><span>Drag to look</span><span>W / S or &uarr; / &darr; to move</span>
     <button type="button" id="resetBtn">Reset View</button>
   </div>
 
@@ -102,7 +122,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="portfolioData.js?v=20261224b"></script>
-  <script src="main.js?v=20261224b"></script>
+  <script src="portfolioData.js?v=20261224c"></script>
+  <script src="main.js?v=20261224c"></script>
 </body>
 </html>

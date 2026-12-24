@@ -137,3 +137,77 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
  .minimap-legend button{min-height:27px;font-size:12px;padding:3px 6px}
 }
 @media(max-width:760px){#minimap{bottom:104px}}
+
+/* Sunset travel-explore redesign 2026-12-24 (approved image, left panel) */
+:root{--sunset:#ff7a3c;--sunset-deep:#e85d2a;--plum:#2a1a3e;--plum-soft:rgba(42,26,62,.82);--cream:#fff6ec}
+body{background:#3b2a6d}
+.brand,.zone-nav,#nightBtn,#hint,#minimap,#tourCard,#panel{background:var(--plum-soft);border-color:rgba(255,179,107,.35);color:var(--cream);backdrop-filter:blur(8px)}
+.brand strong{color:var(--cream)} .brand span{color:#ffd9b0}
+.zone-nav button{color:var(--cream)}
+.zone-nav button:hover{background:rgba(255,122,60,.25);color:#fff}
+.zone-nav button.active,.minimap-legend button.active{background:var(--sunset);color:#fff}
+#projectsBtn{background:var(--sunset);border-color:var(--sunset)}
+#projectsBtn:hover{background:var(--sunset-deep);border-color:var(--sunset-deep)}
+#nightBtn{color:var(--cream)} #nightBtn:hover{border-color:var(--sunset);color:#ffb36b}
+#hero{transition:opacity .5s ease,transform .5s ease}
+body.travelling #hero{opacity:0;transform:translateY(-14px);pointer-events:none}
+body.travelling #hero .hero-actions{pointer-events:none}
+.hero-role span{color:#ffb36b}
+#tourBtn{background:transparent;border:1.5px solid #fff;color:#fff}
+#exploreBtn{background:var(--sunset);border:1.5px solid var(--sunset);color:#fff}
+#exploreBtn:hover{background:var(--sunset-deep)}
+/* minimap bottom-RIGHT: never overlaps hero (left) at any size */
+#minimap{left:auto;right:16px;bottom:86px;width:180px}
+.minimap-head{color:#ffd9b0}
+.minimap-island{background:linear-gradient(160deg,#8a4a8f,#2c4a8f)}
+.mm-land{background:#3fae5a;box-shadow:inset 0 0 0 8px #f2b879}
+.minimap-legend button{color:var(--cream)}
+.minimap-legend button:hover{background:rgba(255,122,60,.22)}
+#mmPlayer{position:absolute;width:15px;height:15px;margin:-7px;border-radius:50%;background:#ff7a3c;border:3px solid #fff;z-index:3;box-shadow:0 0 0 4px rgba(255,122,60,.35);transition:left .12s linear,top .12s linear}
+/* travel bar */
+#travelBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:12px;background:var(--plum-soft);border:1px solid rgba(255,179,107,.35);border-radius:999px;padding:8px 10px;color:var(--cream);backdrop-filter:blur(8px);max-width:calc(100vw - 24px)}
+#travelBar>button{min-height:44px;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;white-space:nowrap}
+#nextZone{background:var(--sunset)!important;border-color:var(--sunset)!important}
+#travelMid{min-width:150px;text-align:center}
+#travelLabel{display:block;font-size:13px;font-weight:700;margin-bottom:5px;white-space:nowrap}
+#travelTrack{height:6px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+#travelFill{height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#ff7a3c);border-radius:999px}
+#hint{bottom:78px;background:var(--plum-soft);color:#ffd9b0}
+#resetBtn{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+/* zone arrival card */
+#zoneCard{position:fixed;left:16px;bottom:86px;z-index:11;width:320px;max-width:calc(100vw - 32px);background:var(--plum-soft);border:1px solid rgba(255,179,107,.4);border-radius:14px;padding:16px;color:var(--cream);backdrop-filter:blur(8px);box-shadow:0 16px 40px rgba(20,8,40,.4)}
+#zoneCard[hidden]{display:none}
+#zoneStep{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffb36b}
+#zoneTitle{font-size:22px;margin:5px 0}
+#zoneText{color:#ffe9d6;line-height:1.55;font-size:14px}
+.zone-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.zone-actions button{min-height:44px;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+#zoneOpen{background:var(--sunset);border:1px solid var(--sunset);color:#fff}
+#zoneClose{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+/* panel sunset */
+#panel h2{color:var(--cream)} #panelContent{color:#ffe9d6}
+.card{background:rgba(255,246,236,.08);border-color:rgba(255,179,107,.3)}
+.card h3{color:var(--cream)} .card a{color:#ffb36b}
+.project-card p{color:#ffd9b0}.project-tag{color:#ffb36b!important}
+.card a.live-link{background:var(--sunset)} .card a.live-link:hover{background:var(--sunset-deep)}
+.badge{background:rgba(255,246,236,.1);border-color:rgba(255,179,107,.35);color:var(--cream)}
+#closeBtn{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+#tourCard{color:var(--cream)} #tourText{color:#ffe9d6} #tourStep{color:#ffb36b}
+#tourSkip{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+#tourNext{background:var(--sunset);border-color:var(--sunset)}
+.loader-card{background:var(--plum);border-color:rgba(255,179,107,.35)}
+.loader-card h1{color:var(--cream)} .loader-card p{color:#ffd9b0}
+#loaderBar{background:var(--sunset)} #loaderPct{color:#ffb36b}
+#loader,#fallback{background:#3b2a6d}
+@media(max-height:900px){#minimap{bottom:86px}}
+@media(max-width:760px){
+ #minimap{right:8px;bottom:150px;width:132px;padding:7px}
+ .minimap-legend{display:none}
+ .minimap-island{height:66px}
+ #hero{max-width:calc(100vw - 32px)}
+ #travelMid{min-width:104px}
+ #travelBar>button{padding:8px 12px}
+ #hint{display:none}
+ #zoneCard{left:8px;bottom:150px;width:min(300px,calc(100vw - 160px))}
+ #tourCard{bottom:150px}
+}
