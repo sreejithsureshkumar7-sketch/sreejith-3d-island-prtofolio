@@ -1,22 +1,23 @@
 /* 3D Island Travel Explore — approved design artwork as scene backdrop.
    Scroll = travel (zoom/pan toward zones), drag = look around. */
 const ZONES={
- about:{title:"About House",caption:"This is my About House \u2014 who I am, my college and what I build.",scale:2.05,ox:13,oy:57,mm:[16,58]},
- skills:{title:"Skills Forest",caption:"The Skills Forest \u2014 the languages and tools I work with.",scale:2.1,ox:21,oy:37,mm:[28,34]},
- projects:{title:"Project Lab",caption:"The Project Lab \u2014 my flagship apps, games and websites with live links.",scale:2.15,ox:63,oy:43,mm:[56,40]},
- certificates:{title:"Certificate Museum",caption:"The Certificate Museum \u2014 my real internship and workshop certificates.",scale:2.15,ox:92,oy:45,mm:[82,42]},
- contact:{title:"Contact Booth",caption:"The Contact Booth \u2014 email, GitHub and LinkedIn to reach me.",scale:2.05,ox:74,oy:67,mm:[70,68]}
+ about:{title:"About House",caption:"This is my About House \u2014 who I am, my college and what I build.",scale:1.55,ox:13,oy:57,mm:[16,58]},
+ skills:{title:"Skills Forest",caption:"The Skills Forest \u2014 the languages and tools I work with.",scale:1.6,ox:21,oy:37,mm:[28,34]},
+ projects:{title:"Project Lab",caption:"The Project Lab \u2014 my flagship apps, games and websites with live links.",scale:1.6,ox:63,oy:43,mm:[56,40]},
+ certificates:{title:"Certificate Museum",caption:"The Certificate Museum \u2014 my real internship and workshop certificates.",scale:1.55,ox:88,oy:45,mm:[82,42]},
+ contact:{title:"Contact Booth",caption:"The Contact Booth \u2014 email, GitHub and LinkedIn to reach me.",scale:1.55,ox:74,oy:67,mm:[70,68]}
 };
-const STOPS=[{zone:null,label:"Sunset Path",scale:1.06,ox:50,oy:52,mm:[50,88]},
+const STOPS=[{zone:null,label:"Sunset Path",scale:1.0,ox:50,oy:52,mm:[50,88]},
  ...["about","skills","projects","certificates","contact"].map(z=>({zone:z,label:ZONES[z].title,...ZONES[z]}))];
 let idx=0,panX=0,panY=0,cardZone=null,tourTimer=null;
 const $=id=>document.getElementById(id);
 const backdrop=$("backdrop");
 backdrop.style.backgroundImage=`url("${window.ISLAND_SCENE}")`;
+document.getElementById("backdropFill").style.backgroundImage=`url("${window.ISLAND_SCENE}")`;
 function applyView(){
  const s=STOPS[idx];
  backdrop.style.transformOrigin=`${s.ox}% ${s.oy}%`;
- backdrop.style.transform=`scale(${s.scale}) translate(${panX}px,${panY}px)`;
+ backdrop.style.transform=`translate(-50%,-50%) scale(${s.scale}) translate(${panX}px,${panY}px)`;
  $("travelLabel").textContent="Now: "+s.label+(idx>0?` \u00b7 ${idx} / 5`:"");
  $("travelFill").style.width=(idx/5*100)+"%";
  const dot=$("mmPlayer"); dot.style.left=s.mm[0]+"%"; dot.style.top=s.mm[1]+"%";
@@ -32,6 +33,7 @@ function goZone(z,open){const i=STOPS.findIndex(s=>s.zone===z);if(i<0)return;goT
 let wheelLock=0;
 window.addEventListener("wheel",e=>{
  if(e.target.closest("#panel,#imageModal"))return;
+ document.body.classList.add("travelling");
  const now=Date.now(); if(now-wheelLock<650)return; wheelLock=now;
  goTo(idx+(e.deltaY>0?1:-1));
 },{passive:true});
