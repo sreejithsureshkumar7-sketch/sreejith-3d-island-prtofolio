@@ -1,6 +1,5 @@
-# Sreejith S — Island Portfolio (2D Flat)
+# Sreejith S — Portfolio
 
-One island, five stops: About House, Skills Forest, Project Lab, Certificate Museum, Contact Booth.
-Pure SVG/CSS flat vector scene. Click pins or scroll to travel.
+Normal portfolio website in colourful gradient style (purple, pink, orange): hero, about, skills, 9 selected projects, internships & certificates, contact.
 
 Live: https://sreejithsureshkumar7-sketch.github.io/sreejith-3d-island-prtofolio/

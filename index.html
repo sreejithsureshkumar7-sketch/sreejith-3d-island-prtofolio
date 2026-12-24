@@ -1,85 +1,71 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sreejith S | Island Portfolio — 2D Flat</title><meta name="description" content="Sreejith S island portfolio in 2D flat style. One island, five stops: About, Skills, Projects, Certificates, Contact.">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sreejith S — Web &amp; App Developer</title>
+<meta name="description" content="Sreejith S, founder of CodeQor, web and app developer. Projects, skills and certificates.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a7d8c;color:#123}
-header{background:#0b2340;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-header h1{margin:0;font-size:clamp(20px,3.4vw,34px);letter-spacing:.5px}header h1 span{color:#ff8a5c;display:block;font-size:.48em;letter-spacing:4px}
-header p{margin:2px 0 0;color:#cfe6f2;font-size:14px}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
-nav button.on{background:#ff6b4a;border-color:#ff6b4a}
-main{position:relative;max-width:1400px;margin:0 auto}
-#scene{width:100%;height:auto;display:block}
-.pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:3}.pin text{font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none}
-.pin .lbl{fill:#123;font-size:15px}.pin rect{fill:#fff}
-.pin.active circle{stroke:#ffd166;stroke-width:5}
-#card{position:absolute;left:16px;bottom:74px;max-width:min(400px,88vw);background:#fffdf7;border-radius:16px;padding:16px 18px;box-shadow:0 14px 34px #0006}
-#card h2{margin:0 0 4px;font-size:22px}#card p{margin:6px 0;line-height:1.5;font-size:15px}
-#card a{color:#0a7d8c;font-weight:700}.chips span{display:inline-block;background:#e6f4f1;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px;font-weight:600}
-#bar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:#fff;border-radius:999px;display:flex;align-items:center;gap:14px;padding:8px 10px;box-shadow:0 10px 26px #0005;font-weight:700;white-space:nowrap}
-#bar button{border:0;background:#ff6b4a;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
-#mini{position:absolute;right:14px;bottom:14px;width:150px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 26px #0005}
-#mini small{display:block;text-align:center;font-weight:700;letter-spacing:2px;color:#567}
-footer{background:#0b2340;color:#cfe6f2;text-align:center;padding:12px;font-size:13px}
-@media(max-width:640px){#mini{display:none}#card{bottom:70px;padding:12px 14px}#card h2{font-size:18px}}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#241b3a;background:#fff8fc;line-height:1.6}
+a{color:#7c3aed}header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #f3d9ec}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{color:#3b2a5d;text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(120deg,#4c1d95,#9333ea 35%,#ec4899 70%,#f97316);color:#fff}
+.hero-in{max-width:1100px;margin:auto;padding:70px 20px 80px;display:grid;grid-template-columns:1.4fr .8fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05}.hero p{margin:16px 0 24px;font-size:18px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#7c3aed;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none;margin-right:10px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.hero img{width:min(300px,80vw);aspect-ratio:1;object-fit:cover;border-radius:28px;border:6px solid rgba(255,255,255,.5);justify-self:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+main{max-width:1100px;margin:auto;padding:20px}
+section{padding:52px 0 8px}h2{font-size:32px;margin-bottom:8px}h2 span{background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#6b5b8f;margin-bottom:24px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:linear-gradient(90deg,#ede9fe,#fce7f3,#ffedd5);border:1px solid #f0abfc;padding:8px 16px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 30px rgba(124,58,237,.12);border-top:6px solid #ec4899}
+.card:nth-child(3n+2){border-top-color:#7c3aed}.card:nth-child(3n){border-top-color:#f97316}
+.card h3{margin-bottom:8px}.card p{color:#5b4a7d;font-size:15px}.card a{font-weight:800;text-decoration:none}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.certs figure{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.certs img{width:100%;height:150px;object-fit:cover;display:block}.certs figcaption{padding:10px 14px;font-weight:700;font-size:14px}
+.contact{background:linear-gradient(120deg,#4c1d95,#ec4899,#f97316);color:#fff;border-radius:28px;padding:44px 28px;text-align:center;margin:52px 0}
+.contact a{color:#fff;font-weight:800}
+footer{text-align:center;color:#8a7aa8;padding:28px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;text-align:center}.hero img{order:-1}}
 </style></head><body>
-<header><div><h1>SREEJITH S<span>ISLAND PORTFOLIO</span></h1><p>Explore my work • One island, five stops • Chennai</p></div>
-<nav id="nav"></nav></header>
+<header><nav><div class="logo">SREEJITH S</div><div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></nav></header>
+<div class="hero"><div class="hero-in"><div>
+<h1>Web &amp; App Developer</h1>
+<p>I'm Sreejith S, founder of CodeQor and a Computer Science student at Madha Arts and Science College, Chennai. I build real apps, websites and games — from college attendance systems to live event platforms.</p>
+<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="https://github.com/sreejithsureshkumar7-sketch" target="_blank" rel="noopener">GitHub</a>
+</div><img src="profile.jpg" alt="Sreejith S"></div></div>
 <main>
-<svg id="scene" viewBox="0 0 1200 700" role="img" aria-label="Flat island map with five stops">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb59e"/><stop offset=".6" stop-color="#ff8a7a"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
-<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19b3b1"/><stop offset="1" stop-color="#0a7d8c"/></linearGradient></defs>
-<rect width="1200" height="300" fill="url(#sky)"/><circle cx="430" cy="235" r="95" fill="#ff6b4a"/>
-<g fill="#fff" opacity=".85"><ellipse cx="180" cy="90" rx="110" ry="24"/><ellipse cx="760" cy="70" rx="140" ry="26"/><ellipse cx="1020" cy="130" rx="100" ry="20"/></g>
-<g stroke="#334" stroke-width="3" fill="none" stroke-linecap="round"><path d="M640 110q10-10 20 0q10-10 20 0"/><path d="M720 140q8-8 16 0q8-8 16 0"/></g>
-<path d="M0 300 L150 235 L300 300 Z" fill="#31517d"/><path d="M820 300 L980 225 L1140 300 Z" fill="#31517d"/>
-<rect y="295" width="1200" height="405" fill="url(#sea)"/>
-<g stroke="#bff3ee" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"><path d="M40 560q40-18 80 0t80 0"/><path d="M900 620q40-18 80 0t80 0"/><path d="M60 380q35-15 70 0t70 0"/><path d="M980 400q35-15 70 0t70 0"/></g>
-<path d="M170 470 Q210 350 420 330 Q700 305 900 360 Q1010 395 960 500 Q900 625 620 640 Q330 655 220 580 Q150 540 170 470Z" fill="#f6dcae"/>
-<path d="M205 465 Q245 365 430 348 Q690 325 875 375 Q965 405 925 495 Q870 600 615 615 Q350 628 255 565 Q185 525 205 465Z" fill="#79c26a"/>
-<path d="M300 520 Q480 430 560 470 Q700 540 840 500 Q760 600 560 600 Q380 600 300 520Z" fill="#8fd07e"/>
-<path d="M300 470 Q420 420 520 400 Q650 380 730 430 Q640 500 560 520 Q700 570 800 545" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 14" stroke-linecap="round"/>
-<g id="trees"></g><g id="flowers"></g>
-<g transform="translate(255,385)"><rect x="-52" y="0" width="104" height="70" rx="6" fill="#fff6e8"/><path d="M-64 4 L0-48 L64 4Z" fill="#d96c3f"/><rect x="30" y="-52" width="14" height="30" fill="#a8573a"/><rect x="-14" y="28" width="28" height="42" rx="4" fill="#7a4a2b"/><rect x="-42" y="16" width="22" height="22" fill="#ffd166"/><rect x="22" y="16" width="22" height="22" fill="#ffd166"/></g>
-<g transform="translate(735,395)"><rect x="-95" y="-78" width="190" height="122" rx="10" fill="#17324f"/><rect x="-82" y="-65" width="164" height="96" fill="#0e4d64"/><path d="M-40 5 L0-38 L40 5 L0 24Z M-40 5 H40 M0-38 V24" stroke="#7ef0d4" fill="none" stroke-width="3"/><rect x="48" y="-52" width="26" height="7" fill="#ffd166"/><rect x="48" y="-36" width="20" height="7" fill="#ff8a5c"/><rect x="48" y="-20" width="24" height="7" fill="#7ef0d4"/><path d="M-112 58 L112 58 L88 82 L-88 82Z" fill="#2b4a6b"/></g>
-<g transform="translate(470,515)"><path d="M-92-28 L0-72 L92-28Z" fill="#d96c3f"/><rect x="-92" y="-28" width="184" height="14" fill="#f3e5cf"/><g fill="#fff6e8"><rect x="-78" y="-14" width="16" height="62"/><rect x="-42" y="-14" width="16" height="62"/><rect x="-8" y="-14" width="16" height="62"/><rect x="26" y="-14" width="16" height="62"/><rect x="60" y="-14" width="16" height="62"/></g><rect x="-96" y="48" width="192" height="12" fill="#e8d5b5"/></g>
-<g transform="translate(805,540)"><rect x="-58" y="-6" width="116" height="66" fill="#fff6e8"/><path d="M-68-6 L68-6 L54-42 L-54-42Z" fill="#ff6b4a"/><path d="M-34-42 L-18-6 L0-6 L-8-42Z M14-42 L30-6 L48-6 L36-42Z" fill="#0a7d8c"/><rect x="-58" y="34" width="116" height="12" fill="#7a4a2b"/><rect x="-40" y="8" width="24" height="24" fill="#ffd166"/><rect x="14" y="8" width="24" height="24" fill="#7ef0d4"/><path d="M72 60 V-58" stroke="#7a4a2b" stroke-width="5"/><path d="M72-58 L112-46 L72-32Z" fill="#ff6b4a"/></g>
-<g transform="translate(105,405)"><path d="M0-42 L0 8 L34 8Z" fill="#ff8a5c"/><path d="M-4-30 L-4 8 L-28 8Z" fill="#fff"/><path d="M-36 14 H42 L28 30 H-22Z" fill="#7a4a2b"/></g>
-<g transform="translate(1045,520) scale(.8)"><path d="M0-42 L0 8 L34 8Z" fill="#fff"/><path d="M-36 14 H42 L28 30 H-22Z" fill="#d96c3f"/></g>
-<g id="pins"></g>
-</svg>
-<div id="card"></div>
-<div id="mini"><svg viewBox="0 0 1200 700" width="100%"><rect width="1200" height="700" fill="#19b3b1"/><path d="M205 465 Q245 365 430 348 Q690 325 875 375 Q965 405 925 495 Q870 600 615 615 Q350 628 255 565 Q185 525 205 465Z" fill="#79c26a"/><path d="M300 470 Q420 420 520 400 Q650 380 730 430 Q640 500 560 520 Q700 570 800 545" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="1 34" stroke-linecap="round"/><circle id="dot" r="34" fill="#ff6b4a" stroke="#fff" stroke-width="10"/></svg><small>MINIMAP</small></div>
-<div id="bar"><button id="prev" aria-label="Previous stop">‹</button><span id="now"></span><button id="next" aria-label="Next stop">›</button></div>
-</main>
-<footer>SREEJITH S — CRAFTED IN FLAT VECTOR • CLICK A PIN OR SCROLL TO TRAVEL</footer>
-<script>
-const stops=[
-{n:"Home",s:"About Me",x:300,y:470,c:"#ff6b4a",h:"🏠 About House",b:"<p><b>Sreejith S</b> — 2nd-year B.Sc Computer Science student at Madha Arts and Science College, Chennai. Founder of <b>CodeQor</b>, web &amp; app developer building real products for his college and beyond.</p>"},
-{n:"Skills",s:"Pine Forest",x:520,y:400,c:"#0a9d7a",h:"🌲 Skills Forest",b:'<p class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Java</span><span>Firebase</span><span>Godot</span><span>UI/UX Design</span></p>'},
-{n:"Projects",s:"My Work",x:730,y:430,c:"#7c5cff",h:"💻 Project Lab",b:'<p><b>Madha Attendance</b> — college attendance app. <b>CodeQor EventLive</b> — live event media. <b>Population City</b> &amp; <b>Zombie City Survival</b> — Godot games.</p><p><a href="https://codeqor-eventlive.onrender.com" target="_blank" rel="noopener">EventLive ↗</a> · <a href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/" target="_blank" rel="noopener">Main portfolio ↗</a></p>'},
-{n:"Gallery",s:"Museum",x:560,y:520,c:"#e8a13a",h:"🏛️ Certificate Museum",b:'<p>Internships &amp; certifications collected along the way — full-stack, UI/UX, Power BI and cyber-security programmes.</p><p><a href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/" target="_blank" rel="noopener">See certificates ↗</a></p>'},
-{n:"Contact",s:"The Booth",x:800,y:545,c:"#e75480",h:"🚩 Contact Booth",b:'<p>Say hello — projects, collaboration or college tech.</p><p><a href="mailto:sreejithsureshkumar7@gmail.com">sreejithsureshkumar7@gmail.com</a><br><a href="https://github.com/sreejithsureshkumar7-sketch" target="_blank" rel="noopener">GitHub ↗</a></p>'}];
-const NS='http://www.w3.org/2000/svg',trees=document.getElementById('trees'),flowers=document.getElementById('flowers');
-function pine(x,y,s){const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${x},${y}) scale(${s})`);g.innerHTML='<rect x="-4" y="18" width="8" height="18" fill="#7a4a2b"/><path d="M0-52 L26 22 L-26 22Z" fill="#1d7a4f"/><path d="M0-70 L20-8 L-20-8Z" fill="#25a05f"/>';trees.appendChild(g)}
-[[380,380,1],[425,365,1.2],[470,385,.9],[350,420,.8],[610,365,1.1],[660,385,.85],[250,520,.9],[640,575,.9],[900,470,1],[880,420,.8],[330,585,.75]].forEach(t=>pine(...t));
-for(let i=0;i<46;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',250+Math.random()*680);c.setAttribute('cy',380+Math.random()*230);c.setAttribute('r',4+Math.random()*3);c.setAttribute('fill',['#ff8fab','#ffd166','#fff','#ff6b4a'][i%4]);flowers.appendChild(c)}
-const pins=document.getElementById('pins'),nav=document.getElementById('nav');
-stops.forEach((s,i)=>{const g=document.createElementNS(NS,'g');g.classList.add('pin');g.innerHTML=`<rect x="${s.x+24}" y="${s.y-58}" width="118" height="46" rx="9"/><circle cx="${s.x}" cy="${s.y-34}" r="21" fill="${s.c}"/><text x="${s.x}" y="${s.y-27}" font-size="20">${i+1}</text><text class="lbl" x="${s.x+36}" y="${s.y-36}" text-anchor="start" font-weight="800">${s.n.toUpperCase()}</text><text class="lbl" x="${s.x+36}" y="${s.y-18}" text-anchor="start" font-size="12" fill="#567">${s.s}</text>`;
-g.onclick=()=>go(i);pins.appendChild(g);const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>go(i);nav.appendChild(b)});
-let cur=0;const scene=document.getElementById('scene');let vb=[0,0,1200,700],anim;
-function fly(tx,ty,w){const from=[...vb],to=[tx,ty,w,w*700/1200],t0=performance.now();cancelAnimationFrame(anim);
-(function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);vb=from.map((v,i)=>v+(to[i]-v)*e);scene.setAttribute('viewBox',vb.join(' '));if(k<1)anim=requestAnimationFrame(step)})(t0)}
-function go(i){cur=(i+stops.length)%stops.length;const s=stops[cur];
-document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('active',j===cur));
-document.querySelectorAll('#nav button').forEach((p,j)=>p.classList.toggle('on',j===cur));
-document.getElementById('card').innerHTML=`<h2>${s.h}</h2>${s.b}`;
-document.getElementById('now').textContent=`Stop ${cur+1} of 5 — ${s.n}`;
-const d=document.getElementById('dot');d.setAttribute('cx',s.x);d.setAttribute('cy',s.y);
-fly(Math.max(0,Math.min(1200-760,s.x-380)),Math.max(0,Math.min(700-443,s.y-260)),760)}
-document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
-let lock=0;addEventListener('wheel',e=>{if(Date.now()-lock<1000)return;lock=Date.now();go(cur+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-let tx0;addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)go(cur+(d<0?1:-1))},{passive:true});
-go(0);
-</script></body></html>
+<section id="about"><h2>About <span>me</span></h2><p class="sub">I learn by building. My work is used by real people — students and staff at my college, event teams sharing photos live, and players exploring the games I make with Godot. Every project below is real, with a live link or a working app behind it.</p></section>
+<section id="skills"><h2>My <span>skills</span></h2><p class="sub">Tools and technologies I build with every week.</p>
+<div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML &amp; CSS</span><span class="chip">Android Apps</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">Godot Game Engine</span><span class="chip">Three.js</span><span class="chip">UI / UX Design</span><span class="chip">Git &amp; GitHub</span><span class="chip">Power BI</span><span class="chip">Cyber Security Basics</span></div></section>
+<section id="projects"><h2>Selected <span>projects</span></h2><p class="sub">Nine projects that show what I can build — apps, platforms and games.</p>
+<div class="grid">
+<article class="card"><h3>Madha Attendance</h3><p>Attendance app for Madha Arts and Science College — staff and student login, leave requests, notifications and a live dashboard for about 300 students.</p></article>
+<article class="card"><h3>CodeQor EventLive</h3><p>College event media platform: QR pairing, live photo and video upload in original quality, live gallery and editing tools.</p><p><a href="https://codeqor-eventlive.onrender.com" target="_blank" rel="noopener">Open live site ↗</a></p></article>
+<article class="card"><h3>Population City</h3><p>Godot city-builder game — roads, homes, power, water, taxes, transport, seasons, missions and a mayor mode. Android APK + web.</p></article>
+<article class="card"><h3>Zombie City Survival</h3><p>Godot survival shooter — 10 stages across two chapters, weapon upgrades, perks, achievements and a dragon boss.</p></article>
+<article class="card"><h3>Turbo World Adventure</h3><p>Mission car game through forest, city, factory, castle and space station zones, built in Godot.</p></article>
+<article class="card"><h3>CodeQor</h3><p>My developer brand and home for the apps, websites and games I create.</p><p><a href="https://sreejithsureshkumar7-sketch.github.io/CodeQor/" target="_blank" rel="noopener">Open live site ↗</a></p></article>
+<article class="card"><h3>LegalEase</h3><p>Legal help made simple — a web app that explains legal topics in plain language.</p><p><a href="https://sreejithsureshkumar7-sketch.github.io/LegalEase/" target="_blank" rel="noopener">Open live site ↗</a></p></article>
+<article class="card"><h3>REVERSEMARKET</h3><p>Needs-first smart marketplace where buyers post what they need and sellers respond.</p><p><a href="https://sreejithsureshkumar7-sketch.github.io/REVERSEMARKET---Needs-First-Smart-Marketplace/" target="_blank" rel="noopener">Open live site ↗</a></p></article>
+<article class="card"><h3>EventMediaHub</h3><p>Event media sharing hub for collecting and viewing event photos and videos in one place.</p><p><a href="https://sreejithsureshkumar7-sketch.github.io/EventMediaHub/" target="_blank" rel="noopener">Open live site ↗</a></p></article>
+</div></section>
+<section id="certificates"><h2>Internships &amp; <span>certificates</span></h2><p class="sub">Programmes I have completed in development, design, data and security.</p>
+<div class="certs">
+<figure><img src="novitech-fullstack.jpg" alt="Full-stack certificate" loading="lazy"><figcaption>Full-Stack Development</figcaption></figure>
+<figure><img src="internpe-uiux-internship.png" alt="UI UX internship certificate" loading="lazy"><figcaption>UI/UX Internship</figcaption></figure>
+<figure><img src="novitech-uiux-design.jpg" alt="UI UX design certificate" loading="lazy"><figcaption>UI/UX Design</figcaption></figure>
+<figure><img src="livewire-powerbi.jpg" alt="Power BI certificate" loading="lazy"><figcaption>Power BI</figcaption></figure>
+<figure><img src="novitech-data-analytics.jpg" alt="Data analytics certificate" loading="lazy"><figcaption>Data Analytics</figcaption></figure>
+<figure><img src="novitech-data-analyst-roadmap.jpg" alt="Data analyst roadmap certificate" loading="lazy"><figcaption>Data Analyst Roadmap</figcaption></figure>
+<figure><img src="bia-cyber-security.jpg" alt="Cyber security certificate" loading="lazy"><figcaption>Cyber Security</figcaption></figure>
+<figure><img src="novitech-cyber-attacks.jpg" alt="Cyber attacks certificate" loading="lazy"><figcaption>Cyber Attacks</figcaption></figure>
+<figure><img src="skillified-professional-exposure.jpg" alt="Professional exposure certificate" loading="lazy"><figcaption>Professional Exposure</figcaption></figure>
+<figure><img src="thinknext-industry-trends.png" alt="Industry trends certificate" loading="lazy"><figcaption>Industry Trends</figcaption></figure>
+</div></section>
+<div class="contact" id="contact"><h2>Let's talk</h2><p>Have an idea, a project, or just want to say hello?</p>
+<p><a href="mailto:sreejithsureshkumar7@gmail.com">sreejithsureshkumar7@gmail.com</a> · <a href="https://github.com/sreejithsureshkumar7-sketch" target="_blank" rel="noopener">GitHub</a> · <a href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/" target="_blank" rel="noopener">Main portfolio</a></p></div>
+</main><footer>© Sreejith S · CodeQor · Chennai</footer>
+</body></html>
