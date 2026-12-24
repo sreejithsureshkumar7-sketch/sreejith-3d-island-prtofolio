@@ -9,34 +9,37 @@
 <body>
   <div id="loader">
     <div class="loader-card">
-      <div class="loader-icon">🏝️</div>
+      <div class="loader-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-1.2-9-3 2-1.8 5-3 9-3s7 1.2 9 3c-2 1.8-5 3-9 3Z"/><path d="M12 15V8"/><path d="M12 8c-2-2.5-5-3-7-2 1 2 3.5 3 7 2Z"/><path d="M12 8c2-2.5 5-3 7-2-1 2-3.5 3-7 2Z"/></svg></div>
       <h1>Loading Sreejith Island...</h1>
       <p>Building 3D portfolio world</p>
     </div>
   </div>
 
   <div id="topBar">
-    <div>
+    <div class="brand">
       <strong>Sreejith S</strong>
       <span>3D Island Portfolio</span>
     </div>
-    <button id="nightBtn">🌙 Night</button>
+    <div class="top-actions">
+      <button type="button" id="projectsBtn">View Projects</button>
+      <button type="button" id="nightBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span id="nightLabel">Night</span></button>
+    </div>
   </div>
 
   <div id="hint">
-    🖱️ Drag to rotate • Scroll to zoom • Click objects
+    Drag to rotate &middot; Scroll to zoom &middot; Click objects
   </div>
 
   <canvas id="bg"></canvas>
 
   <section id="panel">
-    <button id="closeBtn">×</button>
+    <button type="button" id="closeBtn" aria-label="Close panel">×</button>
     <h2 id="panelTitle">Welcome</h2>
     <div id="panelContent"></div>
   </section>
 
   <div id="imageModal">
-    <button id="modalClose">×</button>
+    <button type="button" id="modalClose" aria-label="Close image preview">×</button>
     <img id="modalImage" alt="Certificate preview">
   </div>
 

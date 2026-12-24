@@ -33,6 +33,7 @@ function init(){
   document.getElementById("closeBtn").onclick = closePanel;
   document.getElementById("modalClose").onclick = () => document.getElementById("imageModal").style.display = "none";
   document.getElementById("nightBtn").onclick = toggleNight;
+  document.getElementById("projectsBtn").onclick = () => openSection("projects");
 
   setTimeout(()=>{document.getElementById("loader").style.display="none";}, 700);
   window.addEventListener("resize", onResize);
@@ -77,15 +78,15 @@ function makeWorld(){
   const screen = mesh(new THREE.BoxGeometry(3.1,2,.18), 0x0b1220);
   screen.position.set(0,1.15,-.95);
   screen.rotation.x = -0.25;
-  const glow = mesh(new THREE.BoxGeometry(2.65,1.55,.05), 0x00c8ff, true);
-  glow.position.set(0,1.15,-1.055);
-  glow.rotation.x = -0.25;
-  laptop.add(lapBase, screen, glow);
+  const screenLight = mesh(new THREE.BoxGeometry(2.65,1.55,.05), 0x00c8ff, true);
+  screenLight.position.set(0,1.15,-1.055);
+  screenLight.rotation.x = -0.25;
+  laptop.add(lapBase, screen, screenLight);
   laptop.position.set(8,.35,1.8);
   laptop.rotation.y = -0.7;
   scene.add(laptop);
   markClickable(screen, "projects");
-  markClickable(glow, "projects");
+  markClickable(screenLight, "projects");
 
   // Certificate museum
   const museum = new THREE.Group();
@@ -172,21 +173,21 @@ function markClickable(obj,type){
 }
 
 function makeLabels(){
-  addLabel("🏠 About Me", 0, 5.6, 0);
-  addLabel("💻 Projects", 8, 3.2, 1.8);
-  addLabel("🏆 Certificates", -8, 4.1, 1.5);
-  addLabel("📞 Contact", 0, 4.9, -9);
-  addLabel("🌴 Skills", 9.5, 3.2, -6.5);
+  addLabel("About Me", 0, 5.6, 0);
+  addLabel("Projects", 8, 3.2, 1.8);
+  addLabel("Certificates", -8, 4.1, 1.5);
+  addLabel("Contact", 0, 4.9, -9);
+  addLabel("Skills", 9.5, 3.2, -6.5);
 }
 
 function addLabel(text,x,y,z){
   const canvas = document.createElement("canvas");
   canvas.width = 512; canvas.height = 128;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "rgba(0,0,0,.55)";
-  ctx.roundRect?.(18,18,476,90,24);
+  ctx.fillStyle = "rgba(17,24,39,.88)";
+  ctx.roundRect?.(18,18,476,90,12);
   ctx.fill();
-  ctx.font = "bold 36px Arial";
+  ctx.font = "600 36px -apple-system, Segoe UI, Roboto, Arial, sans-serif";
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.fillText(text,256,74);
@@ -241,6 +242,7 @@ function setupClicks(){
   const mouse = new THREE.Vector2();
   window.addEventListener("click", e=>{
     if(down) return;
+    if(e.target.closest("button, a, #panel, #imageModal, #topBar")) return;
     mouse.x = (e.clientX/window.innerWidth)*2-1;
     mouse.y = -(e.clientY/window.innerHeight)*2+1;
     ray.setFromCamera(mouse,camera);
@@ -250,37 +252,37 @@ function setupClicks(){
 }
 
 function openSection(type){
-  if(type==="about") return showPanel("🏠 About Me", `
-    <img class="profile" src="${portfolioData.about.photo}" onerror="this.style.display='none'">
+  if(type==="about") return showPanel("About Me", `
+    <img class="profile" src="${portfolioData.about.photo}" alt="Sreejith S" onerror="this.style.display='none'">
     <div class="card"><h3>${portfolioData.about.name}</h3>
     <p>${portfolioData.about.degree} - ${portfolioData.about.year}</p>
-    <p>${portfolioData.about.college}</p><p>📍 ${portfolioData.about.location}</p>
-    <p>🎯 ${portfolioData.about.goal}</p></div>
+    <p>${portfolioData.about.college}</p><p>${portfolioData.about.location}</p>
+    <p>${portfolioData.about.goal}</p></div>
     <p>${portfolioData.about.intro}</p>
   `);
 
-  if(type==="skills") return showPanel("🌴 Skills Forest", `
-    <div class="badges">${portfolioData.skills.map(s=>`<span class="badge">${s}</span>`).join("")}</div>
+  if(type==="skills") return showPanel("Skills Forest", `
+    <ul class="badges">${portfolioData.skills.map(s=>`<li class="badge">${s}</li>`).join("")}</ul>
   `);
 
-  if(type==="projects") return showPanel("💻 Project Lab", portfolioData.projects.map(p=>`
+  if(type==="projects") return showPanel("Project Lab", portfolioData.projects.map(p=>`
     <div class="card"><h3>${p.name}</h3>
-    ${p.github?`<a href="${p.github}" target="_blank">GitHub</a>`:""}
-    ${p.live?`<a href="${p.live}" target="_blank">Live Demo</a>`:""}
+    ${p.github?`<a href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`:""}
+    ${p.live?`<a href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo</a>`:""}
     </div>`).join(""));
 
-  if(type==="certificates") return showPanel("🏆 Certificate Museum", `
+  if(type==="certificates") return showPanel("Certificate Museum", `
     <div class="cert-grid">${portfolioData.certificates.map(c=>`
-      <div class="card cert" onclick="openImage('${c.img}')">
-        <img src="${c.img}" onerror="this.style.display='none'">
+      <button type="button" class="card cert" onclick="openImage('${c.img}')" aria-label="View ${c.title} certificate">
+        <img src="${c.img}" alt="" onerror="this.style.display='none'">
         <strong>${c.title}</strong>
-      </div>`).join("")}</div>
+      </button>`).join("")}</div>
   `);
 
-  if(type==="contact") return showPanel("📞 Contact Booth", `
+  if(type==="contact") return showPanel("Contact Booth", `
     <div class="card"><h3>Email</h3><a href="mailto:${portfolioData.contact.email}">${portfolioData.contact.email}</a></div>
-    <div class="card"><h3>GitHub</h3><a target="_blank" href="${portfolioData.contact.github}">${portfolioData.contact.github}</a></div>
-    <div class="card"><h3>LinkedIn</h3><a target="_blank" href="${portfolioData.contact.linkedin}">LinkedIn Profile</a></div>
+    <div class="card"><h3>GitHub</h3><a target="_blank" rel="noopener noreferrer" href="${portfolioData.contact.github}">${portfolioData.contact.github}</a></div>
+    <div class="card"><h3>LinkedIn</h3><a target="_blank" rel="noopener noreferrer" href="${portfolioData.contact.linkedin}">LinkedIn Profile</a></div>
   `);
 }
 
@@ -300,7 +302,8 @@ function toggleNight(){
   isNight = !isNight;
   scene.background = new THREE.Color(isNight ? 0x081026 : 0x87ceeb);
   scene.fog.color = new THREE.Color(isNight ? 0x081026 : 0x87ceeb);
-  document.getElementById("nightBtn").innerText = isNight ? "☀️ Day" : "🌙 Night";
+  document.getElementById("nightLabel").innerText = isNight ? "Day" : "Night";
+  document.getElementById("nightBtn").setAttribute("aria-pressed", String(isNight));
 }
 
 function animate(){
