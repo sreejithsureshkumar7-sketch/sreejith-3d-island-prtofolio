@@ -106,6 +106,7 @@ function init(){
   camCurve = new THREE.CatmullRomCurve3(STOPS.map(s=>new THREE.Vector3(...s.cam)), false, "catmullrom", 0.35);
   lookCurve = new THREE.CatmullRomCurve3(STOPS.map(s=>new THREE.Vector3(...s.look)), false, "catmullrom", 0.35);
   makeWorld();
+  addDesignLayer();
   makeLabels();
   enableShadows();
   updateTravelUI();
@@ -878,6 +879,7 @@ function animate(){
   }
   if (animated.waterfall) animated.waterfall.offset.y = -(t*.55 % 1);
   if (animated.sea) animated.sea.offset.x = Math.sin(t*.05)*.02;
+  if (animated.pins) animated.pins.forEach(p=>{ p.position.y=p.userData.baseY+Math.sin(t*1.6+p.userData.ph)*.22; });
   if (animated.laptop) { animated.laptop.position.y = 3.4 + Math.sin(t*1.1)*.28;
     animated.laptop.rotation.y = -.32 + Math.sin(t*.5)*.07; }
   if (animated.ring) animated.ring.rotation.z = t*.4;
@@ -909,3 +911,105 @@ function onResize(){
 }
 
 startIsland();
+
+/* ===== Design-image match layer: numbered pins, dotted path, dock, free CC0 GLB models (Kenney) ===== */
+function pinSprite(num,color){
+  const c=document.createElement("canvas"); c.width=c.height=192;
+  const x=c.getContext("2d");
+  x.shadowColor=color; x.shadowBlur=26;
+  x.fillStyle=color;
+  x.beginPath(); x.arc(96,78,58,0,7); x.fill();
+  x.beginPath(); x.moveTo(62,118); x.lineTo(130,118); x.lineTo(96,182); x.closePath(); x.fill();
+  x.shadowBlur=0; x.fillStyle="#fff";
+  x.beginPath(); x.arc(96,78,46,0,7); x.fill();
+  x.fillStyle=color; x.font="800 64px Arial"; x.textAlign="center"; x.textBaseline="middle";
+  x.fillText(String(num),96,82);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.scale.set(1.7,1.7,1); sp.renderOrder=6; return sp;
+}
+function addDesignLayer(){
+  /* numbered glowing pins 1-5 like explore board */
+  const pins=[[1,"#ff7a1a",-9.5,9.6,11],[2,"#22c55e",-13.5,8.4,-3],[3,"#8b5cf6",1.5,9.4,-7],
+              [4,"#f59e0b",11.5,11.6,-6],[5,"#ec4899",9,7.4,10.5]];
+  animated.pins=[];
+  pins.forEach(([n,col,x,y,z])=>{ const p=pinSprite(n,col); p.position.set(x,y,z);
+    p.userData={baseY:y,ph:n*1.3}; scene.add(p); animated.pins.push(p); });
+  /* dotted glowing travel path */
+  const pts=[[0,30],[.6,24],[-.4,18],[.8,12],[0,6],[-1,0],[.6,-6],[0,-12],[0,-17]];
+  const curve=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(x,.32,z)));
+  for(let i=0;i<=90;i++){ const p=curve.getPoint(i/90);
+    const d=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),
+      new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffd9a0,emissiveIntensity:1.4}));
+    d.position.copy(p); scene.add(d); }
+  /* rolling green hills behind zones */
+  [[-22,-14,9,3.2],[20,-20,11,4],[-24,2,8,2.6],[24,0,9,3],[0,-26,13,3.6]].forEach(([x,z,r,h])=>{
+    const hill=ball(r,0x4da34e,x,-r+h,z,true); hill.scale.y=.55; scene.add(hill); });
+  /* wooden dock at entrance (image START) + posts */
+  const dock=new THREE.Group();
+  for(let i=0;i<9;i++) dock.add(box(2.6,.16,.95,i%2?0x9a6a3c:0x8a5a30,0,.28,i*1.02));
+  [[-1.15,0],[1.15,0],[-1.15,4],[1.15,4],[-1.15,8],[1.15,8]].forEach(([x,z])=>
+    dock.add(cyl(.11,.13,1.5,0x6d4520,x,-.25,z,8)));
+  dock.position.set(-3.4,0,29.5); dock.rotation.y=.5; scene.add(dock);
+  const startSign=signPost("START",-1.6,28.6,.4,1.0); scene.add(startSign);
+  loadIslandModels();
+}
+function b64ToBuffer(b64){
+  const bin=atob(b64), buf=new ArrayBuffer(bin.length), view=new Uint8Array(buf);
+  for(let i=0;i<bin.length;i++) view[i]=bin.charCodeAt(i);
+  return buf;
+}
+function placeModel(loader,name,targetH,x,y,z,ry,zone){
+  const data=window.ISLAND_MODELS && window.ISLAND_MODELS[name];
+  if(!data||!loader) return;
+  try{
+    loader.parse(b64ToBuffer(data),"",gltf=>{
+      const inner=gltf.scene;
+      const bb=new THREE.Box3().setFromObject(inner);
+      const size=new THREE.Vector3(); bb.getSize(size);
+      const sc=targetH/Math.max(size.y,.001);
+      inner.scale.setScalar(sc);
+      inner.position.set(-(bb.min.x+bb.max.x)/2*sc, -bb.min.y*sc, -(bb.min.z+bb.max.z)/2*sc);
+      const obj=new THREE.Group(); obj.add(inner);
+      obj.position.set(x,y,z); obj.rotation.y=ry||0;
+      obj.traverse(m=>{ if(m.isMesh){ m.castShadow=shadowsOk; m.receiveShadow=true;
+        if(zone) markClickable(m,zone); }});
+      scene.add(obj);
+    },err=>console.warn("Model "+name+" failed, procedural fallback kept",err));
+  }catch(e){ console.warn("Model "+name+" error",e); }
+}
+function loadIslandModels(){
+  if(typeof THREE.GLTFLoader==="undefined"){ console.warn("GLTFLoader unavailable, procedural world only"); return; }
+  const loader=new THREE.GLTFLoader();
+  /* About: real Kenney house beside cottage + fence + planter */
+  placeModel(loader,"house",5.2,-16.5,0,13.5,.7,"about");
+  placeModel(loader,"fence",1.1,-6,0,16.5,.2,null);
+  placeModel(loader,"planter",1.0,-5.8,0,10.5,0,null);
+  placeModel(loader,"bench",1.0,-4.6,0,20.5,.4,null);
+  /* Skills forest: real pine models */
+  [[-12.5,6.5,4.6],[-15.5,2,5.6],[-11,-2,4.2],[-17,-10,5.2],[-9.5,-8,3.8]].forEach(([x,z,h],i)=>
+    placeModel(loader,i%2?"treeHigh":"tree",h,x,0,z,i*.8,"skills"));
+  placeModel(loader,"treeLarge",4.6,-18.5,0,9,.5,"skills");
+  placeModel(loader,"rocks",1.6,-8,0,2.5,.6,null);
+  placeModel(loader,"plant",1.2,-7.5,0,-5,0,null);
+  /* Project Lab: computer console + hologram props under laptop */
+  placeModel(loader,"computer",2.0,5.6,0,-5.2,-.6,"projects");
+  placeModel(loader,"flowers",1.1,-2.6,0,-8.5,0,null);
+  /* Museum: castle tower + columns + gate */
+  placeModel(loader,"tower",7.5,17.5,0,-9.5,-.4,"certificates");
+  placeModel(loader,"column",3.6,7.2,0,-8.8,0,"certificates");
+  placeModel(loader,"gate",3.4,6.4,0,-3.4,.9,"certificates");
+  /* Contact booth: fruit stand + awning + barrels */
+  placeModel(loader,"fruitStand",2.2,13.2,0,12.5,-.7,"contact");
+  placeModel(loader,"awning",1.4,13.2,2.1,12.5,-.7,null);
+  placeModel(loader,"barrel",1.1,5.2,0,8.6,0,null);
+  placeModel(loader,"barrel",1.1,6.1,0,8.2,.8,null);
+  /* Sea + dock boats, bridge, windmill hill */
+  placeModel(loader,"boatSail",4.2,-14,-.4,34,.8,null);
+  placeModel(loader,"boatHouse",3.4,16,-.4,30,-.9,null);
+  placeModel(loader,"boatSail",5.5,-30,-.4,-46,1.2,null);
+  placeModel(loader,"bridge",2.2,4.8,0,24.5,1.35,null);
+  placeModel(loader,"windmill",6.5,-21,1.2,-16,.6,null);
+  placeModel(loader,"rocks",2.4,15,0,3,.4,null);
+  placeModel(loader,"flowers",1.2,6.8,0,16.8,0,null);
+  placeModel(loader,"plant",1.3,12.5,0,6.5,0,null);
+}
