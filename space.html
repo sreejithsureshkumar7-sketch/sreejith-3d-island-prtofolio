@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sreejith S — Space Galaxy Island</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#05030f;color:#fff;font-family:Inter,system-ui,sans-serif}
+#scene{position:fixed;inset:0}.hud{position:fixed;z-index:5}
+#brand{top:14px;left:14px;background:rgba(20,12,50,.72);border:1px solid #7c5cff66;border-radius:16px;padding:10px 14px;backdrop-filter:blur(8px)}
+#brand b{font-size:18px}#brand small{display:block;color:#c9bfff}
+#nav{top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(20,12,50,.72);padding:6px;border-radius:999px;border:1px solid #7c5cff66}
+#nav button,#modes a{background:transparent;color:#e6e0ff;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none;font-size:13px}
+#nav button.on{background:#7c5cff;color:#fff}
+#modes{top:14px;right:14px;display:flex;gap:6px}#modes a{background:rgba(20,12,50,.72);border:1px solid #7c5cff66}#modes a.on{background:#ff5ca8}
+#hero{left:18px;top:22%;max-width:320px;text-shadow:0 2px 18px #000}
+#hero h1{font-size:44px;margin:0;line-height:1.05}#hero p{color:#d8d0ff}
+#hero button{background:#ff5ca8;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+#card{left:18px;bottom:92px;width:min(340px,86vw);background:rgba(16,10,44,.88);border:1px solid #7c5cff88;border-radius:18px;padding:16px;display:none}
+#card h2{margin:0 0 6px}#card p{color:#d8d0ff;margin:0 0 10px}#card a{color:#7df0ff}
+#bar{bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(20,12,50,.8);border:1px solid #7c5cff66;border-radius:999px;padding:8px 12px;white-space:nowrap}
+#bar button{background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+#hint{bottom:18px;left:14px;color:#c9bfff;font-size:12px;background:rgba(20,12,50,.6);padding:8px 10px;border-radius:999px}
+#map{right:14px;bottom:16px;width:150px;height:150px;background:rgba(10,6,36,.78);border:1px solid #7c5cff66;border-radius:18px}
+@media(max-width:820px){#nav,#hint{display:none}#hero h1{font-size:32px}#map{width:96px;height:96px}}
+</style></head><body>
+<canvas id="scene"></canvas>
+<div class="hud" id="brand"><b>🪐 Sreejith S</b><small>Space Galaxy Portfolio</small></div>
+<nav class="hud" id="nav"></nav>
+<div class="hud" id="modes"><a href="index.html">Real 3D</a><a href="video.html">Video+3D</a><a class="on" href="space.html">Space</a></div>
+<div class="hud" id="hero"><h1>Hi, I'm Sreejith</h1><p>A brand-new galaxy tour: Rocket Dock → Planet Skills → Satellite Lab → Moon Museum → Star Contact.</p><button id="start">Travel Explore →</button></div>
+<div class="hud" id="card"><h2 id="ct"></h2><p id="cd"></p><a id="cl" href="#" target="_blank" rel="noopener"></a></div>
+<div class="hud" id="hint">Scroll travel · Drag look · W/S move</div>
+<div class="hud" id="bar"><button id="prev">← Prev</button><span id="now">Now: Galaxy Entrance</span><button id="next">Next →</button></div>
+<canvas class="hud" id="map" width="300" height="300"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const zones=[
+{name:"Rocket Dock",color:0xff8a3d,css:"#ff8a3d",pos:[-11,0,7],desc:"Launch pad of Sreejith S — Web & App Developer, founder of CodeQor, 2nd-year CS at Madha Arts and Science College. Boarding for the galaxy tour.",link:"https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/",lt:"Main portfolio"},
+{name:"Planet Skills",color:0x2ee66b,css:"#2ee66b",pos:[-6,0,-3],desc:"Orbiting skill planets: JavaScript, Three.js, Godot, Firebase, Android and UI design, each with its own gravity.",link:"https://github.com/sreejithsureshkumar7-sketch",lt:"GitHub profile"},
+{name:"Satellite Lab",color:0xa06bff,css:"#a06bff",pos:[0,0,-9],desc:"Satellites in orbit: Madha Attendance, CodeQor EventLive, Population City, Zombie City Survival — live signals from real projects.",link:"https://codeqor-eventlive.onrender.com",lt:"CodeQor EventLive"},
+{name:"Moon Museum",color:0xffc93d,css:"#ffc93d",pos:[8,0,-4],desc:"Moon rocks of achievement: internships and certifications collected from every mission so far.",link:"https://sreejithsureshkumar7-sketch.github.io/3D-protofolio-website-/",lt:"Certificates gallery"},
+{name:"Star Contact",color:0xff5ca8,css:"#ff5ca8",pos:[11,0,5],desc:"Send a signal across the stars — sreejithsureshkumar7@gmail.com. Replies travel faster than light (almost).",link:"mailto:sreejithsureshkumar7@gmail.com",lt:"Email me"}];
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a0620,.008);
+const camera=new THREE.PerspectiveCamera(55,1,.1,500);
+scene.add(new THREE.AmbientLight(0x8f7bff,.75));
+const sun=new THREE.DirectionalLight(0xffd9f2,1.15);sun.position.set(20,30,10);scene.add(sun);
+const glow=new THREE.PointLight(0x7c5cff,1.4,80);glow.position.set(0,14,0);scene.add(glow);
+// stars
+(()=>{const n=2600,p=new Float32Array(n*3);for(let i=0;i<n;i++){const r=140+Math.random()*160,t=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);p[i*3]=r*Math.sin(ph)*Math.cos(t);p[i*3+1]=r*Math.cos(ph)*.6;p[i*3+2]=r*Math.sin(ph)*Math.sin(t);}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.75,sizeAttenuation:true})));})();
+// nebula sprites
+function nebula(color,x,y,z,s){const c=document.createElement('canvas');c.width=c.height=256;const x2=c.getContext('2d');const gr=x2.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,color);gr.addColorStop(1,'rgba(0,0,0,0)');x2.fillStyle=gr;x2.fillRect(0,0,256,256);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.55,depthWrite:false}));sp.position.set(x,y,z);sp.scale.set(s,s*.62,1);scene.add(sp);}
+nebula('rgba(255,60,180,.85)',-70,28,-110,150);nebula('rgba(60,120,255,.85)',80,18,-120,170);nebula('rgba(140,60,255,.8)',0,55,-130,190);nebula('rgba(0,230,220,.55)',-95,-15,-90,110);
+// planets + ring + moon
+function planet(r,color,x,y,z,ring){const m=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),new THREE.MeshStandardMaterial({color,roughness:.75,emissive:color,emissiveIntensity:.14}));m.position.set(x,y,z);scene.add(m);
+if(ring){const rg=new THREE.Mesh(new THREE.RingGeometry(r*1.35,r*2.05,64),new THREE.MeshBasicMaterial({color:0xffd9a0,side:THREE.DoubleSide,transparent:true,opacity:.75}));rg.position.copy(m.position);rg.rotation.x=Math.PI/2.45;scene.add(rg);}return m;}
+const planets=[planet(11,0x8a5cff,-58,24,-95,true),planet(7,0xff7ab0,62,30,-105,false),planet(4.5,0x37d6d0,44,-8,-80,false),planet(3,0xffc93d,-42,-14,-70,false)];
+// floating island
+const island=new THREE.Group();scene.add(island);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(19,15.5,2.4,42),new THREE.MeshStandardMaterial({color:0x2f9e63,roughness:.9}));top.position.y=-1.2;island.add(top);
+const under=new THREE.Mesh(new THREE.ConeGeometry(15.5,15,42),new THREE.MeshStandardMaterial({color:0x5a4370,roughness:1,flatShading:true}));under.rotation.x=Math.PI;under.position.y=-9.7;island.add(under);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(18.6,.28,10,80),new THREE.MeshBasicMaterial({color:0x7df0ff}));rim.rotation.x=Math.PI/2;rim.position.y=.05;island.add(rim);
+// stone path through zones
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,16),...zones.map(z=>new THREE.Vector3(...z.pos)),new THREE.Vector3(0,0,16)]);
+for(let i=0;i<70;i++){const p=curve.getPoint(i/70);const s=new THREE.Mesh(new THREE.CylinderGeometry(.72,.82,.16,7),new THREE.MeshStandardMaterial({color:i%2?0xd9d2ff:0xb9aef2,roughness:.85}));s.position.set(p.x,.08,p.z);island.add(s);}
+// dotted glowing route
+(()=>{const pts=[];for(let i=0;i<=120;i++){const p=curve.getPoint(i/120);pts.push(new THREE.Vector3(p.x,.55,p.z));}
+const g=new THREE.BufferGeometry().setFromPoints(pts);island.add(new THREE.Line(g,new THREE.LineDashedMaterial({color:0xffffff,dashSize:.7,gapSize:.55})).computeLineDistances());})();
+function box(w,h,d,color,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.8}));m.position.set(x,y,z);m.rotation.y=ry;island.add(m);return m;}
+function cone(r,h,color,x,y,z){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,10),new THREE.MeshStandardMaterial({color,roughness:.85,flatShading:true}));m.position.set(x,y,z);island.add(m);return m;}
+function tree(x,z,s=1){box(.32*s,1.4*s,.32*s,0x7a4a2b,x,.7*s,z);cone(1.25*s,2.8*s,0x1f8f57,x,2.7*s,z);cone(.9*s,2*s,0x27b56b,x,4*s,z);}
+function label(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='rgba(14,8,42,.88)';x.beginPath();x.roundRect(56,24,400,80,40);x.fill();x.strokeStyle=color;x.lineWidth=5;x.stroke();x.fillStyle='#fff';x.font='bold 42px system-ui';x.textAlign='center';x.fillText(text,256,78);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sp.scale.set(6.4,1.6,1);return sp;}
+function pin(n,color,x,y,z){const c=document.createElement('canvas');c.width=c.height=160;const x2=c.getContext('2d');x2.fillStyle=color;x2.beginPath();x2.arc(80,66,52,0,7);x2.fill();x2.beginPath();x2.moveTo(48,102);x2.lineTo(80,152);x2.lineTo(112,102);x2.fill();x2.fillStyle='#fff';x2.font='bold 64px system-ui';x2.textAlign='center';x2.fillText(n,80,90);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sp.position.set(x,y,z);sp.scale.set(2.2,2.2,1);island.add(sp);return sp;}
+// zone builds
+box(4.6,3,4,0xffe3c2,-11,1.5,7,.4);const roof=cone(3.6,2.2,0xff6b4a,-11,4.1,7);roof.rotation.y=.4;
+for(let i=0;i<16;i++)tree(-8+Math.random()*6,-7+Math.random()*7,.8+Math.random()*.9);
+const laptop=new THREE.Group();laptop.position.set(0,3.4,-9);island.add(laptop);
+const scr=new THREE.Mesh(new THREE.BoxGeometry(4.6,3,.22),new THREE.MeshStandardMaterial({color:0x1b1440,emissive:0x5a3dff,emissiveIntensity:.65}));scr.position.y=1.4;laptop.add(scr);
+const base=new THREE.Mesh(new THREE.BoxGeometry(4.6,.22,3),new THREE.MeshStandardMaterial({color:0x2a2160}));base.rotation.x=.28;laptop.add(base);
+box(5.4,3.4,4.4,0xf3ead8,8,1.7,-4,-.35);cone(4,1.8,0xffc93d,8,4.3,-4);
+[-1.8,-.6,.6,1.8].forEach(dx=>box(.45,3,.45,0xffffff,8+dx,1.5,-1.55));
+box(4.4,2.4,3.4,0x8a5a33,11,1.2,5,-.5);box(5,.28,4,0xff5ca8,11,2.85,5,-.5);
+for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=4+Math.random()*13.5;tree(Math.cos(a)*r,Math.sin(a)*r,.45+Math.random()*.6);}
+const pins=zones.map((z,i)=>{const p=pin(i+1,z.css,z.pos[0],7.4,z.pos[2]);const l=label(z.name,z.css);l.position.set(z.pos[0],5.9,z.pos[2]);island.add(l);return p;});
+// floating rocks + crystals
+for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=24+Math.random()*26;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.6+Math.random()*1.5),new THREE.MeshStandardMaterial({color:0x6b5a8f,flatShading:true,roughness:1}));rock.position.set(Math.cos(a)*r,-6+Math.random()*16,Math.sin(a)*r-8);rock.userData.spin=Math.random()*.01;scene.add(rock);planets.push(rock);}
+for(let i=0;i<18;i++){const a=Math.random()*Math.PI*2,r=15+Math.random()*7;cone(.32,1.6,[0x7df0ff,0xff5ca8,0xa06bff][i%3],Math.cos(a)*r,.8,Math.sin(a)*r);}
+
+// NEW space props: rocket at Rocket Dock, satellite at Satellite Lab, moon dome
+(()=>{const r=new THREE.Group();r.position.set(-14,0,11);island.add(r);
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.05,4.6,20),new THREE.MeshStandardMaterial({color:0xf4f6ff,roughness:.35}));body.position.y=2.8;r.add(body);
+const nose=new THREE.Mesh(new THREE.ConeGeometry(.92,1.9,20),new THREE.MeshStandardMaterial({color:0xff5ca8}));nose.position.y=6;r.add(nose);
+[-1,1].forEach(s2=>{const fin=new THREE.Mesh(new THREE.BoxGeometry(.16,1.7,1),new THREE.MeshStandardMaterial({color:0xff8a3d}));fin.position.set(s2*1.05,1,0);r.add(fin);});
+const win=new THREE.Mesh(new THREE.CircleGeometry(.42,24),new THREE.MeshBasicMaterial({color:0x7df0ff}));win.position.set(0,3.8,1.02);r.add(win);})();
+(()=>{const sat=new THREE.Group();sat.position.set(3.5,7.5,-12);island.add(sat);window.__sat=sat;
+const core=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.1,1.6),new THREE.MeshStandardMaterial({color:0xdfe6ff,metalness:.5,roughness:.3}));sat.add(core);
+[-1,1].forEach(s2=>{const panel=new THREE.Mesh(new THREE.BoxGeometry(3,.08,1.5),new THREE.MeshStandardMaterial({color:0x2456ff,emissive:0x123a9e,emissiveIntensity:.7}));panel.position.x=s2*2.1;sat.add(panel);});
+const dish=new THREE.Mesh(new THREE.ConeGeometry(.8,.6,20,1,true),new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide}));dish.position.set(0,-.9,.6);dish.rotation.x=2.4;sat.add(dish);})();
+(()=>{const dome=new THREE.Mesh(new THREE.SphereGeometry(2.6,28,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:.38,roughness:.15}));dome.position.set(8,.1,-4);island.add(dome);})();
+// travel
+const nav=document.getElementById('nav');let idx=-1,target=null,look=new THREE.Vector3(0,2,-4),yaw=0,pitch=0;
+const stops=[{pos:new THREE.Vector3(0,17,42),look:new THREE.Vector3(0,1,-3),name:"Galaxy Entrance"},
+...zones.map(z=>({pos:new THREE.Vector3(z.pos[0]*1.15,7.5,z.pos[2]+17),look:new THREE.Vector3(z.pos[0],2.4,z.pos[2]),name:z.name}))];
+camera.position.copy(stops[0].pos);
+zones.forEach((z,i)=>{const b=document.createElement('button');b.textContent=(i+1)+" "+z.name;b.onclick=()=>go(i+1);nav.appendChild(b);});
+function go(n){idx=Math.max(-1,Math.min(4,n-1));const s=stops[n];target={pos:s.pos.clone(),look:s.look.clone(),t:0,fromP:camera.position.clone(),fromL:look.clone()};
+document.getElementById('now').textContent="Now: "+s.name+(idx>=0?" · "+(idx+1)+" / 5":"");
+[...nav.children].forEach((b,i)=>b.className=i===idx?"on":"");
+const card=document.getElementById('card');
+if(idx>=0){document.getElementById('hero').style.display='none';card.style.display='block';document.getElementById('ct').textContent=(idx+1)+" · "+zones[idx].name;document.getElementById('cd').textContent=zones[idx].desc;const a=document.getElementById('cl');a.href=zones[idx].link;a.textContent=zones[idx].lt+" →";}
+else card.style.display='none';drawMap();}
+document.getElementById('next').onclick=()=>go(Math.min(5,idx+2));
+document.getElementById('prev').onclick=()=>go(Math.max(0,idx));
+document.getElementById('start').onclick=()=>go(1);
+let wheelLock=0;addEventListener('wheel',e=>{const now=Date.now();if(now-wheelLock<650)return;wheelLock=now;go(Math.max(0,Math.min(5,idx+1+(e.deltaY>0?1:-1))));},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='s'||e.key==='S')go(Math.min(5,idx+2));if(e.key==='ArrowUp'||e.key==='w'||e.key==='W')go(Math.max(0,idx));});
+let drag=null;addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.003;pitch=Math.max(-.45,Math.min(.45,pitch+(e.clientY-drag[1])*.002));drag=[e.clientX,e.clientY];});
+let touchY=null;addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{passive:true});
+addEventListener('touchend',e=>{if(touchY===null)return;const d=touchY-e.changedTouches[0].clientY;if(Math.abs(d)>55)go(Math.max(0,Math.min(5,idx+1+(d>0?1:-1))));touchY=null;},{passive:true});
+function drawMap(){const c=document.getElementById('map').getContext('2d');c.clearRect(0,0,300,300);c.fillStyle='#160d3d';c.beginPath();c.arc(150,150,132,0,7);c.fill();c.strokeStyle='#7c5cff';c.stroke();
+c.strokeStyle='#ffffff88';c.setLineDash([6,7]);c.beginPath();zones.forEach((z,i)=>{const x=150+z.pos[0]*6.4,y=150+z.pos[2]*6.4;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();c.setLineDash([]);
+zones.forEach((z,i)=>{c.fillStyle=z.css;c.beginPath();c.arc(150+z.pos[0]*6.4,150+z.pos[2]*6.4,i===idx?17:13,0,7);c.fill();c.fillStyle='#fff';c.font='bold 17px system-ui';c.textAlign='center';c.fillText(i+1,150+z.pos[0]*6.4,156+z.pos[2]*6.4);});
+c.fillStyle='#fff';c.font='bold 15px system-ui';c.fillText('GALAXY MAP',150,28);}
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();drawMap();
+const clock=new THREE.Clock();
+(function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+island.position.y=Math.sin(t*.55)*.55;island.rotation.y=Math.sin(t*.05)*.035;laptop.position.y=3.4+Math.sin(t*1.3)*.35;laptop.rotation.y=Math.sin(t*.5)*.35;if(window.__sat){__sat.rotation.y=t*.45;__sat.position.y=7.5+Math.sin(t*1.1)*.4;}
+pins.forEach((p,i)=>p.position.y=7.4+Math.sin(t*1.6+i)*.35);planets.forEach((p,i)=>{p.rotation.y+=.0015+(p.userData.spin||0);});
+if(target){target.t=Math.min(1,target.t+.016);const e=1-Math.pow(1-target.t,3);camera.position.lerpVectors(target.fromP,target.pos,e);look.lerpVectors(target.fromL,target.look,e);if(target.t>=1)target=null;}
+const l=look.clone();l.x+=Math.sin(yaw)*10;l.y+=pitch*10;l.z-=Math.cos(yaw)*0;camera.lookAt(l);renderer.render(scene,camera);})();
+</script></body></html>
