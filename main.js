@@ -29,16 +29,18 @@ let arrivedZone = null, cardZone = null;
 const keysDown = {};
 const stopProgress = i => i / (STOPS.length - 1);
 
-try {
-  if (typeof THREE === "undefined") throw new Error("Three.js unavailable");
-  setLoadProgress(25);
-  init();
-  setLoadProgress(80);
-  animate();
-  setLoadProgress(100);
-} catch (err) {
-  console.error('Island start failed:', err);
-  showFallback();
+function startIsland(){
+  try {
+    if (typeof THREE === "undefined") throw new Error("Three.js unavailable (CDN blocked or failed to load)");
+    setLoadProgress(25);
+    init();
+    setLoadProgress(80);
+    animate();
+    setLoadProgress(100);
+  } catch (err) {
+    console.error('Island start failed:', err);
+    showFallback(err);
+  }
 }
 
 function setLoadProgress(pct){
@@ -47,11 +49,31 @@ function setLoadProgress(pct){
   if (bar) bar.style.width = pct + "%";
   if (label) label.textContent = pct + "%";
 }
-function showFallback(){
+function showFallback(err){
   const loader = document.getElementById("loader");
   if (loader) loader.style.display = "none";
   const fb = document.getElementById("fallback");
   if (fb) fb.hidden = false;
+  const detail = document.getElementById("fallbackError");
+  if (detail && err) detail.textContent = "Error: " + (err && err.message ? err.message : String(err));
+}
+let shadowsOk = true;
+function createRenderer(canvas){
+  const attempts = [
+    {canvas, antialias:false, powerPreference:"default", failIfMajorPerformanceCaveat:false},
+    {canvas, antialias:false, failIfMajorPerformanceCaveat:false},
+    {canvas}
+  ];
+  let lastErr = null;
+  for (let i=0;i<attempts.length;i++){
+    try {
+      const r = new THREE.WebGLRenderer(attempts[i]);
+      if (!r.getContext()) throw new Error("WebGL context is null");
+      shadowsOk = i === 0;
+      return r;
+    } catch (e) { lastErr = e; console.warn("Renderer attempt "+(i+1)+" failed:", e); }
+  }
+  throw lastErr || new Error("WebGLRenderer creation failed");
 }
 
 function init(){
@@ -63,19 +85,19 @@ function init(){
   camera = new THREE.PerspectiveCamera(58, window.innerWidth/window.innerHeight, 0.1, 1000);
   camera.position.set(STOPS[0].cam[0], STOPS[0].cam[1], STOPS[0].cam[2]);
 
-  renderer = new THREE.WebGLRenderer({canvas, antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer = createRenderer(canvas);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = shadowsOk;
+  if (shadowsOk) renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
 
   const hemi = new THREE.HemisphereLight(0xffe0bd, 0x4a5a3a, 1.15);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffc07a, 1.65);
   sun.position.set(-18, 26, -14);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = shadowsOk;
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left=-34; sun.shadow.camera.right=34;
   sun.shadow.camera.top=34; sun.shadow.camera.bottom=-34;
   sun.shadow.camera.far=90; sun.shadow.bias=-0.0006;
@@ -120,6 +142,7 @@ function markClickable(obj, type){
                : (obj.userData.type=type, clickable.push(obj));
 }
 function enableShadows(){
+  if (!shadowsOk) return;
   scene.traverse(o=>{
     if(o.isMesh && o.material && o.material.type!=="MeshBasicMaterial"){
       o.castShadow=true; o.receiveShadow=true;
@@ -884,3 +907,5 @@ function onResize(){
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
+
+startIsland();

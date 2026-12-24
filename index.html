@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sreejith S | 3D Island Portfolio</title>
   <meta name="description" content="Sreejith S — 3D island portfolio. Explore the About House, Skills Forest, Project Lab, Certificate Museum and Contact Booth." />
-  <link rel="stylesheet" href="style.css?v=20261224i" />
+  <link rel="stylesheet" href="style.css?v=20261224j" />
 </head>
 <body>
   <div id="loader" role="status" aria-live="polite">
@@ -22,6 +22,7 @@
     <div class="loader-card">
       <h1>3D island could not start</h1>
       <p>Your device or browser could not run WebGL for this island. You can still see all my work on my main portfolio.</p>
+      <p id="fallbackError" style="font-size:12px;opacity:.75;word-break:break-word"></p>
       <p><a class="fallback-link" href="https://sreejithsureshkumar7-sketch.github.io/sreejith-s-portfolio/">Open main portfolio</a></p>
     </div>
   </div>
@@ -130,7 +131,8 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="portfolioData.js?v=20261224i"></script>
-  <script src="main.js?v=20261224i"></script>
+  <script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');</script>
+  <script src="portfolioData.js?v=20261224j"></script>
+  <script src="main.js?v=20261224j"></script>
 </body>
 </html>
