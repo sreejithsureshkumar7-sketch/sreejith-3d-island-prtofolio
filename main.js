@@ -4,21 +4,21 @@ let isNight = false;
 const labels = [];
 
 const ZONES = {
-  about:{title:"About House", caption:"This is my About House — who I am, my college and what I build.", mm:[24,72]},
-  skills:{title:"Skills Forest", caption:"The Skills Forest — the languages and tools I work with.", mm:[18,44]},
-  projects:{title:"Project Lab", caption:"The Project Lab — my flagship apps, games and websites with live links.", mm:[52,38]},
-  certificates:{title:"Certificate Museum", caption:"The Certificate Museum — my real internship and workshop certificates.", mm:[80,40]},
-  contact:{title:"Contact Booth", caption:"The Contact Booth — email, GitHub and LinkedIn to reach me.", mm:[78,72]}
+  about:{title:"About House", caption:"This is my About House — who I am, my college and what I build.", mm:[18,62]},
+  skills:{title:"Skills Forest", caption:"The Skills Forest — the languages and tools I work with.", mm:[22,38]},
+  projects:{title:"Project Lab", caption:"The Project Lab — my flagship apps, games and websites with live links.", mm:[48,24]},
+  certificates:{title:"Certificate Museum", caption:"The Certificate Museum — my real internship and workshop certificates.", mm:[72,42]},
+  contact:{title:"Contact Booth", caption:"The Contact Booth — email, GitHub and LinkedIn to reach me.", mm:[84,18]}
 };
 const TOUR_ORDER = ["about","skills","projects","certificates","contact"];
 /* Travel path: camera stops + look targets, entrance first, then the 5 zones */
 const STOPS = [
-  {zone:null, label:"Sunset Path", cam:[0,2.3,29], look:[0,3.2,-8], mm:[50,94]},
-  {zone:"about", label:"About House", cam:[-3.4,2.2,17.5], look:[-9.5,2.6,11], mm:[24,72]},
-  {zone:"skills", label:"Skills Forest", cam:[-4.6,2.3,3.5], look:[-13.5,3,-3], mm:[18,44]},
-  {zone:"projects", label:"Project Lab", cam:[.6,2.4,.5], look:[1.5,3.6,-7], mm:[52,38]},
-  {zone:"certificates", label:"Certificate Museum", cam:[4.2,2.4,-.5], look:[11.5,3.4,-6], mm:[80,40]},
-  {zone:"contact", label:"Contact Booth", cam:[3.6,2.2,16.8], look:[9,2.2,10.5], mm:[78,72]}
+  {zone:null, label:"Sunset Path", cam:[2,36,47], look:[0,0,-5], mm:[28,90]},
+  {zone:"about", label:"About House", cam:[-3.4,3.4,19], look:[-11,2.6,8], mm:[18,62]},
+  {zone:"skills", label:"Skills Forest", cam:[-4.6,3.2,4.5], look:[-14,3.4,-4], mm:[22,38]},
+  {zone:"projects", label:"Project Lab", cam:[.4,3.6,-1.5], look:[0,4.2,-11], mm:[48,24]},
+  {zone:"certificates", label:"Certificate Museum", cam:[4.2,3.4,-.5], look:[11.5,3.6,-6], mm:[72,42]},
+  {zone:"contact", label:"Contact Booth", cam:[7.5,5.2,-6.5], look:[14,4.6,-15], mm:[84,18]}
 ];
 let tourIndex = -1;
 let camCurve = null, lookCurve = null;
@@ -80,9 +80,9 @@ function init(){
   const canvas = document.getElementById("bg");
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0xe88ca0);
-  scene.fog = new THREE.Fog(0xf2a37e, 55, 190);
+  scene.fog = new THREE.Fog(0xf7a56b, 70, 230);
 
-  camera = new THREE.PerspectiveCamera(58, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 1000);
   camera.position.set(STOPS[0].cam[0], STOPS[0].cam[1], STOPS[0].cam[2]);
 
   renderer = createRenderer(canvas);
@@ -91,10 +91,11 @@ function init(){
   renderer.shadowMap.enabled = shadowsOk;
   if (shadowsOk) renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
+  if (THREE.ACESFilmicToneMapping) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.18; }
 
-  const hemi = new THREE.HemisphereLight(0xffe0bd, 0x4a5a3a, 1.15);
+  const hemi = new THREE.HemisphereLight(0xffd9a8, 0x3f6038, 1.25);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffc07a, 1.65);
+  const sun = new THREE.DirectionalLight(0xffa95e, 1.85);
   sun.position.set(-18, 26, -14);
   sun.castShadow = shadowsOk;
   sun.shadow.mapSize.set(1024, 1024);
@@ -378,12 +379,12 @@ function makeWorld(){
     cottage.add(box(1.25,.3,.4,0x8a5a30,x,y-.78,2.45));
   });
   cottage.add(box(3.4,.22,1.3,0xc9a06a,-.4,.11,2.95));       /* porch step */
-  cottage.position.set(-9.5,0,11); cottage.rotation.y=.42;
+  cottage.position.set(-11,0,8); cottage.rotation.y=.42;
   scene.add(cottage);
   markClickable(walls,"about"); markClickable(door,"about"); markClickable(roof,"about");
-  scene.add(signPost("About House",-5.6,14.6,.35,1.15));
-  scene.add(lamp(-6.2,12.6));
-  scene.add(flowers(-7.2,14.2,16,1.6)); scene.add(bush(-13,13.5,1.2)); scene.add(bush(-6.4,9.4,1));
+  scene.add(signPost("About House",-6.8,11.8,.35,1.15));
+  scene.add(lamp(-7.4,10));
+  scene.add(flowers(-8.4,11.4,16,1.6)); scene.add(bush(-14.5,10.5,1.2)); scene.add(bush(-7.6,6.2,1));
 
   /* --- SKILLS FOREST: pines left + round trees --- */
   const forest=new THREE.Group();
@@ -429,16 +430,16 @@ function makeWorld(){
   screenFace.position.set(0,1.85,.14); screenG.add(screenFace);
   screenG.position.set(0,.15,-1.78); screenG.rotation.x=-.16;
   laptop.add(screenG);
-  laptop.position.set(1.5,3.4,-7); laptop.rotation.y=-.32;
+  laptop.position.set(0,3.8,-11); laptop.rotation.y=-.32;
   scene.add(laptop); animated.laptop=laptop;
   markClickable(lapBase,"projects"); markClickable(screenFace,"projects");
   /* floating glow ring + rocks under laptop */
   const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.09,10,48),
     new THREE.MeshStandardMaterial({color:0xffb36b,emissive:0xff8c3c,emissiveIntensity:1.1}));
-  ring.rotation.x=Math.PI/2; ring.position.set(1.5,.35,-7); scene.add(ring);
+  ring.rotation.x=Math.PI/2; ring.position.set(0,.35,-11); scene.add(ring);
   animated.ring=ring;
-  scene.add(rock(-1.6,-4.6,1.2)); scene.add(rock(4.8,-9.6,1.4)); scene.add(flowers(4.6,-4.2,12,1.5));
-  scene.add(signPost("Project Lab",-3.4,-3.2,.4,1.05));
+  scene.add(rock(-3.2,-8.4,1.2)); scene.add(rock(3.4,-13.4,1.4)); scene.add(flowers(3.2,-8,12,1.5));
+  scene.add(signPost("Project Lab",-4.2,-6.8,.4,1.05));
 
   /* --- CERTIFICATE MUSEUM right (classical, image) --- */
   const museum=new THREE.Group();
@@ -502,11 +503,11 @@ function makeWorld(){
   booth.add(box(4.2,.14,.7,0x8a5a30,0,2.2,-.95));
   for(let i=0;i<9;i++)
     booth.add(box(.3,.72,.5,[0xc94f4f,0x4a7ec2,0x57a65a,0xe0a83c,0x8a5fb0][i%5],-1.8+i*.45,2.63,-.95));
-  booth.position.set(9,0,10.5); booth.rotation.y=-.55;
+  booth.position.set(14,2.6,-15); booth.rotation.y=-.55;
   scene.add(booth);
   booth.children.forEach(c=>{ if(c.isMesh) markClickable(c,"contact"); });
-  scene.add(signPost("Contact Booth",5.4,13.8,-.3,1.1));
-  scene.add(lamp(5.9,11.6)); scene.add(flowers(6.6,14.6,14,1.5)); scene.add(bush(12.8,13.2,1.1));
+  scene.add(signPost("Contact Booth",10.2,-11.2,-.3,1.1));
+  scene.add(lamp(10.8,-13)); scene.add(flowers(11.4,-10.4,14,1.5)); scene.add(bush(17.6,-12.4,1.1));
 
   /* --- Waterfall cliff right-back (image) --- */
   const cliff=new THREE.Group();
@@ -528,7 +529,7 @@ function makeWorld(){
   animated.waterfall=fallTex;
   const pool=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.6,.35,24),std(0x5fb6d9,.3));
   pool.position.set(-.6,.1,5.2); cliff.add(pool);
-  cliff.position.set(19,0,-17); cliff.rotation.y=-.5;
+  cliff.position.set(21.5,0,-7); cliff.rotation.y=-.5;
   scene.add(cliff);
 
   /* --- Palms + extra trees framing scene --- */
@@ -604,11 +605,11 @@ function addExtras(){
 }
 
 function makeLabels(){
-  addLabel("About House",-9.5,7.6,11);
-  addLabel("Skills Forest",-13.5,6.4,-3);
-  addLabel("Project Lab",1.5,7.4,-7);
-  addLabel("Certificate Museum",11.5,9.6,-6);
-  addLabel("Contact Booth",9,5.6,10.5);
+  addLabel("About House",-11,7.8,8);
+  addLabel("Skills Forest",-14,7.2,-4);
+  addLabel("Project Lab",0,8.6,-11);
+  addLabel("Certificate Museum",11.5,10.2,-6);
+  addLabel("Contact Booth",14,8.6,-15);
 }
 function addLabel(text,x,y,z){
   const canvas=document.createElement("canvas");
@@ -623,7 +624,7 @@ function addLabel(text,x,y,z){
   ctx.fillText(text,272,58);
   const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
     map:new THREE.CanvasTexture(canvas),transparent:true,depthTest:false}));
-  sprite.position.set(x,y,z); sprite.scale.set(4.6,1.0,1);
+  sprite.position.set(x,y,z); sprite.scale.set(4.1,0.9,1);
   sprite.renderOrder=5;
   scene.add(sprite); labels.push(sprite);
 }
@@ -880,7 +881,7 @@ function animate(){
   if (animated.waterfall) animated.waterfall.offset.y = -(t*.55 % 1);
   if (animated.sea) animated.sea.offset.x = Math.sin(t*.05)*.02;
   if (animated.pins) animated.pins.forEach(p=>{ p.position.y=p.userData.baseY+Math.sin(t*1.6+p.userData.ph)*.22; });
-  if (animated.laptop) { animated.laptop.position.y = 3.4 + Math.sin(t*1.1)*.28;
+  if (animated.laptop) { animated.laptop.position.y = 3.8 + Math.sin(t*1.1)*.28;
     animated.laptop.rotation.y = -.32 + Math.sin(t*.5)*.07; }
   if (animated.ring) animated.ring.rotation.z = t*.4;
   animated.clouds.forEach((c,i)=>{ c.position.x += Math.sin(t*.05+i)*.004; });
@@ -929,8 +930,8 @@ function pinSprite(num,color){
 }
 function addDesignLayer(){
   /* numbered glowing pins 1-5 like explore board */
-  const pins=[[1,"#ff7a1a",-9.5,9.6,11],[2,"#22c55e",-13.5,8.4,-3],[3,"#8b5cf6",1.5,9.4,-7],
-              [4,"#f59e0b",11.5,11.6,-6],[5,"#ec4899",9,7.4,10.5]];
+  const pins=[[1,"#ff7a1a",-11,9.8,8],[2,"#22c55e",-14,9.2,-4],[3,"#8b5cf6",0,10.6,-11],
+              [4,"#f59e0b",11.5,12.2,-6],[5,"#ec4899",14,10.6,-15]];
   animated.pins=[];
   pins.forEach(([n,col,x,y,z])=>{ const p=pinSprite(n,col); p.position.set(x,y,z);
     p.userData={baseY:y,ph:n*1.3}; scene.add(p); animated.pins.push(p); });
@@ -949,8 +950,25 @@ function addDesignLayer(){
   for(let i=0;i<9;i++) dock.add(box(2.6,.16,.95,i%2?0x9a6a3c:0x8a5a30,0,.28,i*1.02));
   [[-1.15,0],[1.15,0],[-1.15,4],[1.15,4],[-1.15,8],[1.15,8]].forEach(([x,z])=>
     dock.add(cyl(.11,.13,1.5,0x6d4520,x,-.25,z,8)));
-  dock.position.set(-3.4,0,29.5); dock.rotation.y=.5; scene.add(dock);
-  const startSign=signPost("START",-1.6,28.6,.4,1.0); scene.add(startSign);
+  dock.position.set(-9,0,27); dock.rotation.y=.85; scene.add(dock);
+  const startSign=signPost("START",-6.2,25.2,.4,1.1); scene.add(startSign);
+  /* --- v2 composition: booth hill, cliff coast ring, denser nature --- */
+  const boothHill=ball(7.5,0x4da34e,14,-4.9,-15,true); boothHill.scale.y=.62; scene.add(boothHill);
+  const boothRock=ball(8.2,0x8d8578,14,-6.4,-15,true); boothRock.scale.y=.55; scene.add(boothRock);
+  for(let i=0;i<46;i++){ /* cliff/coast rocks around island rim */
+    const a=(i/46)*Math.PI*2, rx=Math.cos(a)*29.5, rz=-2+Math.sin(a)*34.5;
+    if(rz>24 && rx>-14 && rx<2) continue; /* keep dock cove open */
+    const r=rock(rx,rz,.9+((i*13)%7)*.22); r.position.y=-.15; scene.add(r);
+  }
+  for(let i=0;i<70;i++){ /* denser trees/flowers/rocks, deterministic-ish scatter */
+    const a=i*2.39996, rad=6+((i*37)%21), x=Math.cos(a)*rad, z=-3+Math.sin(a)*rad*1.12;
+    if(Math.abs(x)<3.2 || z>23) continue;
+    if(i%3===0){ const t=i%2?pineTree(.8+((i*7)%5)*.14):roundTree(.75+((i*5)%4)*.14);
+      t.position.set(x,0,z); scene.add(t); }
+    else if(i%3===1) scene.add(flowers(x,z,6,1.0));
+    else scene.add(bush(x,z,.8+((i*3)%4)*.16));
+  }
+  [[-20,18],[18,16],[-22,-2],[22,4],[-6,-20],[6,20]].forEach(([x,z])=>scene.add(flowers(x,z,18,2.0)));
   loadIslandModels();
 }
 function b64ToBuffer(b64){
@@ -981,7 +999,7 @@ function loadIslandModels(){
   if(typeof THREE.GLTFLoader==="undefined"){ console.warn("GLTFLoader unavailable, procedural world only"); return; }
   const loader=new THREE.GLTFLoader();
   /* About: real Kenney house beside cottage + fence + planter */
-  placeModel(loader,"house",5.2,-16.5,0,13.5,.7,"about");
+  placeModel(loader,"house",5.2,-17.5,0,10.5,.7,"about");
   placeModel(loader,"fence",1.1,-6,0,16.5,.2,null);
   placeModel(loader,"planter",1.0,-5.8,0,10.5,0,null);
   placeModel(loader,"bench",1.0,-4.6,0,20.5,.4,null);
@@ -992,24 +1010,24 @@ function loadIslandModels(){
   placeModel(loader,"rocks",1.6,-8,0,2.5,.6,null);
   placeModel(loader,"plant",1.2,-7.5,0,-5,0,null);
   /* Project Lab: computer console + hologram props under laptop */
-  placeModel(loader,"computer",2.0,5.6,0,-5.2,-.6,"projects");
+  placeModel(loader,"computer",2.0,4.2,0,-9.2,-.6,"projects");
   placeModel(loader,"flowers",1.1,-2.6,0,-8.5,0,null);
   /* Museum: castle tower + columns + gate */
   placeModel(loader,"tower",7.5,17.5,0,-9.5,-.4,"certificates");
   placeModel(loader,"column",3.6,7.2,0,-8.8,0,"certificates");
   placeModel(loader,"gate",3.4,6.4,0,-3.4,.9,"certificates");
   /* Contact booth: fruit stand + awning + barrels */
-  placeModel(loader,"fruitStand",2.2,13.2,0,12.5,-.7,"contact");
-  placeModel(loader,"awning",1.4,13.2,2.1,12.5,-.7,null);
-  placeModel(loader,"barrel",1.1,5.2,0,8.6,0,null);
-  placeModel(loader,"barrel",1.1,6.1,0,8.2,.8,null);
+  placeModel(loader,"fruitStand",2.2,17.8,2.6,-13.2,-.7,"contact");
+  placeModel(loader,"awning",1.4,17.8,4.7,-13.2,-.7,null);
+  placeModel(loader,"barrel",1.1,10.6,2.6,-16.8,0,null);
+  placeModel(loader,"barrel",1.1,11.4,2.6,-17.4,.8,null);
   /* Sea + dock boats, bridge, windmill hill */
-  placeModel(loader,"boatSail",4.2,-14,-.4,34,.8,null);
+  placeModel(loader,"boatSail",4.2,-16,-.4,30,.8,null);
   placeModel(loader,"boatHouse",3.4,16,-.4,30,-.9,null);
   placeModel(loader,"boatSail",5.5,-30,-.4,-46,1.2,null);
   placeModel(loader,"bridge",2.2,4.8,0,24.5,1.35,null);
   placeModel(loader,"windmill",6.5,-21,1.2,-16,.6,null);
   placeModel(loader,"rocks",2.4,15,0,3,.4,null);
-  placeModel(loader,"flowers",1.2,6.8,0,16.8,0,null);
-  placeModel(loader,"plant",1.3,12.5,0,6.5,0,null);
+  placeModel(loader,"flowers",1.2,11.8,2.6,-11.6,0,null);
+  placeModel(loader,"plant",1.3,17.2,2.6,-17.5,0,null);
 }
